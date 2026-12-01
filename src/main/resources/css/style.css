@@ -1,0 +1,1096 @@
+/* ---------- Tokens ---------- */
+
+.root {
+    -pf-bg: #111213;
+    -pf-panel: #17181A;
+    -pf-raised: #1D1F22;
+    -pf-hover: #232528;
+    -pf-line: #26282B;
+    -pf-line-strong: #34373B;
+    -pf-text: #ECEBE8;
+    -pf-text-2: #A4A6A9;
+    -pf-text-3: #6F7277;
+    -pf-accent: #D4A64A;
+    -pf-accent-hover: #E0B661;
+    -pf-accent-soft: rgba(212, 166, 74, 0.12);
+    -pf-on-accent: #19140A;
+    -pf-income: #5BB98B;
+    -pf-expense: #E06C66;
+    -pf-warning: #D98C3F;
+
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 13px;
+    -fx-base: #1D1F22;
+    -fx-background: #111213;
+    -fx-control-inner-background: #1D1F22;
+    -fx-control-inner-background-alt: #1D1F22;
+    -fx-accent: #D4A64A;
+    -fx-default-button: #D4A64A;
+    -fx-focus-color: #D4A64A;
+    -fx-faint-focus-color: transparent;
+    -fx-selection-bar: #3A3221;
+    -fx-selection-bar-non-focused: #26282B;
+    -fx-text-base-color: #ECEBE8;
+    -fx-text-background-color: #ECEBE8;
+    -fx-text-inner-color: #ECEBE8;
+    -fx-mark-color: #A4A6A9;
+    -fx-background-color: -pf-bg;
+}
+
+.app-root,
+.content-area {
+    -fx-background-color: -pf-bg;
+}
+
+.icon {
+    -fx-fill: transparent;
+    -fx-stroke: -pf-text-2;
+    -fx-stroke-width: 1.7;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+/* ---------- Menu lateral ---------- */
+
+.sidebar {
+    -fx-background-color: -pf-bg;
+    -fx-border-color: transparent -pf-line transparent transparent;
+    -fx-padding: 20 12 20 12;
+    -fx-spacing: 2;
+}
+
+.brand {
+    -fx-padding: 0 8 22 8;
+}
+
+.brand-mark {
+    -fx-min-width: 32;
+    -fx-min-height: 32;
+    -fx-max-width: 32;
+    -fx-max-height: 32;
+}
+
+.brand-title {
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-text-fill: -pf-text;
+    -fx-font-size: 13.5px;
+    -fx-line-spacing: -1;
+}
+
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 6;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent;
+    -fx-border-width: 0 0 0 2;
+    -fx-border-insets: 7 0 7 0;
+    -fx-text-fill: -pf-text-2;
+    -fx-font-size: 13px;
+    -fx-padding: 7 10;
+    -fx-alignment: center-left;
+    -fx-graphic-text-gap: 11;
+    -fx-cursor: hand;
+}
+
+.nav-button .icon {
+    -fx-stroke: -pf-text-3;
+}
+
+.nav-button:hover {
+    -fx-background-color: -pf-panel;
+    -fx-text-fill: -pf-text;
+}
+
+.nav-button:hover .icon {
+    -fx-stroke: -pf-text-2;
+}
+
+.nav-button:selected {
+    -fx-background-color: -pf-raised;
+    -fx-border-color: -pf-accent;
+    -fx-text-fill: -pf-text;
+    -fx-font-family: "Segoe UI Semibold";
+}
+
+.nav-button:selected .icon {
+    -fx-stroke: -pf-accent;
+}
+
+.sidebar-balance {
+    -fx-border-color: -pf-line transparent transparent transparent;
+    -fx-padding: 16 10 0 10;
+    -fx-spacing: 2;
+}
+
+.sidebar-balance-label {
+    -fx-text-fill: -pf-text-3;
+    -fx-font-size: 12px;
+}
+
+.sidebar-balance-value {
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-text-fill: -pf-text;
+    -fx-font-size: 17px;
+}
+
+.sidebar-balance-hint {
+    -fx-text-fill: -pf-text-3;
+    -fx-font-size: 12px;
+}
+
+/* ---------- Estrutura das páginas ---------- */
+
+.page {
+    -fx-padding: 28 28 28 28;
+    -fx-spacing: 20;
+}
+
+.page-header {
+    -fx-spacing: 12;
+    -fx-padding: 0 0 4 0;
+}
+
+.page-title {
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-text-fill: -pf-text;
+    -fx-font-size: 22px;
+}
+
+.page-subtitle {
+    -fx-text-fill: -pf-text-2;
+    -fx-font-size: 13px;
+}
+
+.page-scroll,
+.page-scroll > .viewport {
+    -fx-background-color: transparent;
+    -fx-background: -pf-bg;
+}
+
+.panel {
+    -fx-background-color: -pf-panel;
+    -fx-background-radius: 8;
+    -fx-border-color: -pf-line;
+    -fx-border-radius: 8;
+    -fx-padding: 18 20;
+}
+
+.panel-flush {
+    -fx-padding: 0;
+}
+
+.section-title {
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-text-fill: -pf-text;
+    -fx-font-size: 14px;
+}
+
+.section-hint {
+    -fx-text-fill: -pf-text-3;
+    -fx-font-size: 12px;
+}
+
+.toolbar {
+    -fx-padding: 14 16;
+    -fx-spacing: 10;
+    -fx-border-color: transparent transparent -pf-line transparent;
+}
+
+.toolbar-row {
+    -fx-spacing: 10;
+}
+
+.toolbar-text {
+    -fx-text-fill: -pf-text-3;
+    -fx-font-size: 12px;
+}
+
+/* ---------- Indicadores ---------- */
+
+.metric-strip {
+    -fx-background-color: -pf-panel;
+    -fx-background-radius: 8;
+    -fx-border-color: -pf-line;
+    -fx-border-radius: 8;
+}
+
+.metric {
+    -fx-padding: 16 20 18 20;
+    -fx-spacing: 6;
+    -fx-border-color: transparent -pf-line transparent transparent;
+}
+
+.metric-last {
+    -fx-border-color: transparent;
+}
+
+.metric-label {
+    -fx-text-fill: -pf-text-2;
+    -fx-font-size: 12px;
+    -fx-graphic-text-gap: 7;
+}
+
+.metric-value {
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-text-fill: -pf-text;
+    -fx-font-size: 20px;
+}
+
+.metric-value-large {
+    -fx-font-size: 24px;
+}
+
+.metric-hint {
+    -fx-text-fill: -pf-text-3;
+    -fx-font-size: 12px;
+}
+
+.marker {
+    -fx-min-width: 7;
+    -fx-min-height: 7;
+    -fx-max-width: 7;
+    -fx-max-height: 7;
+    -fx-background-radius: 2;
+}
+
+.marker-income {
+    -fx-background-color: -pf-income;
+}
+
+.marker-expense {
+    -fx-background-color: -pf-expense;
+}
+
+.inline-metric {
+    -fx-spacing: 1;
+}
+
+.inline-metric-label {
+    -fx-text-fill: -pf-text-3;
+    -fx-font-size: 12px;
+}
+
+.inline-metric-value {
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-text-fill: -pf-text;
+    -fx-font-size: 15px;
+}
+
+/* ---------- Visão do mês ---------- */
+
+.month-panel {
+    -fx-spacing: 18;
+}
+
+.field-caption {
+    -fx-text-fill: -pf-text-3;
+    -fx-font-size: 12px;
+}
+
+.figure {
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-text-fill: -pf-text;
+    -fx-font-size: 18px;
+}
+
+.figure-small {
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-text-fill: -pf-text;
+    -fx-font-size: 13.5px;
+}
+
+/* ---------- Lista de movimentações recentes ---------- */
+
+.recent-row {
+    -fx-padding: 11 20;
+    -fx-spacing: 16;
+    -fx-border-color: -pf-line transparent transparent transparent;
+}
+
+.recent-row:hover {
+    -fx-background-color: -pf-raised;
+}
+
+.recent-date {
+    -fx-text-fill: -pf-text-3;
+    -fx-font-size: 12.5px;
+    -fx-min-width: 78;
+}
+
+.recent-title {
+    -fx-text-fill: -pf-text;
+    -fx-font-size: 13px;
+}
+
+.recent-category {
+    -fx-text-fill: -pf-text-3;
+    -fx-font-size: 12.5px;
+}
+
+.recent-amount {
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-font-size: 13px;
+    -fx-min-width: 110;
+    -fx-alignment: center-right;
+}
+
+.empty-state {
+    -fx-text-fill: -pf-text-3;
+    -fx-font-size: 13px;
+    -fx-text-alignment: center;
+    -fx-alignment: center;
+    -fx-padding: 32 16;
+}
+
+.separator .line {
+    -fx-border-color: -pf-line;
+    -fx-border-width: 1 0 0 0;
+    -fx-background-color: transparent;
+}
+
+/* ---------- Botões ---------- */
+
+.button {
+    -fx-background-radius: 6;
+    -fx-background-insets: 0;
+    -fx-border-radius: 6;
+    -fx-cursor: hand;
+    -fx-font-size: 13px;
+    -fx-graphic-text-gap: 7;
+}
+
+.btn-primary {
+    -fx-background-color: -pf-accent;
+    -fx-text-fill: -pf-on-accent;
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-padding: 8 16;
+}
+
+.btn-primary .icon {
+    -fx-stroke: -pf-on-accent;
+}
+
+.btn-primary:hover {
+    -fx-background-color: -pf-accent-hover;
+}
+
+.btn-primary:pressed {
+    -fx-background-color: #C4963B;
+}
+
+.btn-secondary {
+    -fx-background-color: -pf-raised;
+    -fx-border-color: -pf-line-strong;
+    -fx-text-fill: -pf-text;
+    -fx-padding: 7 14;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: -pf-hover;
+}
+
+.icon-income .icon {
+    -fx-stroke: -pf-income;
+    -fx-stroke-width: 2;
+}
+
+.icon-expense .icon {
+    -fx-stroke: -pf-expense;
+    -fx-stroke-width: 2;
+}
+
+.btn-danger {
+    -fx-background-color: #C9524C;
+    -fx-text-fill: white;
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-padding: 8 16;
+}
+
+.btn-danger:hover {
+    -fx-background-color: #D65E58;
+}
+
+.btn-link {
+    -fx-background-color: transparent;
+    -fx-text-fill: -pf-text-2;
+    -fx-padding: 4 6;
+}
+
+.btn-link:hover {
+    -fx-text-fill: -pf-accent;
+}
+
+.icon-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 6;
+    -fx-padding: 5;
+    -fx-min-width: 28;
+    -fx-min-height: 28;
+}
+
+.icon-button:hover {
+    -fx-background-color: -pf-hover;
+}
+
+.icon-button:hover .icon {
+    -fx-stroke: -pf-text;
+}
+
+.icon-button-danger:hover .icon {
+    -fx-stroke: -pf-expense;
+}
+
+.button:focused {
+    -fx-border-color: -pf-accent;
+}
+
+.icon-button:focused,
+.btn-link:focused {
+    -fx-border-color: transparent;
+}
+
+/* ---------- Campos de formulário ---------- */
+
+.text-field {
+    -fx-background-color: -pf-raised;
+    -fx-background-radius: 6;
+    -fx-background-insets: 0;
+    -fx-border-color: -pf-line-strong;
+    -fx-border-radius: 6;
+    -fx-text-fill: -pf-text;
+    -fx-prompt-text-fill: -pf-text-3;
+    -fx-highlight-fill: #5A4A28;
+    -fx-highlight-text-fill: -pf-text;
+    -fx-padding: 7 10;
+}
+
+.text-field:hover {
+    -fx-border-color: #3F4247;
+}
+
+.text-field:focused {
+    -fx-border-color: -pf-accent;
+}
+
+.input-group {
+    -fx-background-color: -pf-raised;
+    -fx-background-radius: 6;
+    -fx-border-color: -pf-line-strong;
+    -fx-border-radius: 6;
+    -fx-padding: 0 0 0 10;
+}
+
+.input-group:focus-within {
+    -fx-border-color: -pf-accent;
+}
+
+.input-prefix {
+    -fx-text-fill: -pf-text-3;
+}
+
+.input-group .input-group-field,
+.input-group .input-group-field:focused,
+.input-group .input-group-field:hover {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 7 10 7 6;
+}
+
+.combo-box-base {
+    -fx-background-color: -pf-raised;
+    -fx-background-radius: 6;
+    -fx-background-insets: 0;
+    -fx-border-color: -pf-line-strong;
+    -fx-border-radius: 6;
+    -fx-padding: 0 1;
+}
+
+.combo-box-base:hover {
+    -fx-border-color: #3F4247;
+}
+
+.combo-box-base:focused,
+.combo-box-base:showing {
+    -fx-border-color: -pf-accent;
+}
+
+.combo-box .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: -pf-text;
+    -fx-padding: 6 9;
+}
+
+.combo-box-base > .arrow-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0 10 0 4;
+}
+
+.combo-box-base > .arrow-button > .arrow {
+    -fx-background-color: -pf-text-3;
+}
+
+.combo-box-popup > .list-view {
+    -fx-background-color: -pf-raised;
+    -fx-background-radius: 6;
+    -fx-border-color: -pf-line-strong;
+    -fx-border-radius: 6;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.35), 14, 0, 0, 4);
+}
+
+.combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: -pf-text;
+    -fx-padding: 7 10;
+}
+
+.combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell:hover {
+    -fx-background-color: -pf-hover;
+}
+
+.combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell:filled:selected {
+    -fx-background-color: -pf-accent-soft;
+    -fx-text-fill: -pf-text;
+}
+
+.date-picker > .text-field,
+.date-picker > .text-field:focused,
+.date-picker > .text-field:hover {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 7 9;
+}
+
+.date-picker > .arrow-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0 10 0 4;
+}
+
+.date-picker > .arrow-button > .arrow {
+    -fx-background-color: -pf-text-3;
+}
+
+.date-picker-popup {
+    -fx-background-color: -pf-raised;
+    -fx-background-radius: 6;
+    -fx-border-color: -pf-line-strong;
+    -fx-border-radius: 6;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.35), 14, 0, 0, 4);
+}
+
+.date-picker-popup > .month-year-pane {
+    -fx-background-color: transparent;
+    -fx-padding: 10 8 4 8;
+}
+
+.date-picker-popup > * > .spinner > .button {
+    -fx-background-color: transparent;
+}
+
+.date-picker-popup > * > .spinner > .button > .left-arrow,
+.date-picker-popup > * > .spinner > .button > .right-arrow {
+    -fx-background-color: -pf-text-3;
+}
+
+.date-picker-popup > * > .spinner > .label {
+    -fx-text-fill: -pf-text;
+    -fx-font-family: "Segoe UI Semibold";
+}
+
+.date-picker-popup .calendar-grid {
+    -fx-background-color: -pf-raised;
+    -fx-padding: 4 8 10 8;
+}
+
+.date-picker-popup .day-name-cell {
+    -fx-text-fill: -pf-text-3;
+    -fx-font-size: 11px;
+}
+
+.date-picker-popup .date-cell,
+.date-picker-popup .day-cell {
+    -fx-background-color: -pf-raised;
+    -fx-background-insets: 1;
+    -fx-background-radius: 5;
+    -fx-border-color: transparent;
+    -fx-text-fill: -pf-text;
+    -fx-padding: 6;
+}
+
+.date-picker-popup .day-cell:hover {
+    -fx-background-color: -pf-hover;
+}
+
+.date-picker-popup .today {
+    -fx-text-fill: -pf-accent;
+}
+
+.date-picker-popup .selected,
+.date-picker-popup .selected:hover {
+    -fx-background-color: -pf-accent;
+    -fx-text-fill: -pf-on-accent;
+}
+
+.date-picker-popup .previous-month,
+.date-picker-popup .next-month {
+    -fx-text-fill: #4C4F54;
+}
+
+.form-label {
+    -fx-text-fill: -pf-text-2;
+    -fx-font-size: 12px;
+}
+
+.form-hint {
+    -fx-text-fill: -pf-text-3;
+    -fx-font-size: 11.5px;
+}
+
+.form-error {
+    -fx-text-fill: #EC8A85;
+    -fx-font-size: 12.5px;
+    -fx-graphic-text-gap: 7;
+}
+
+.form-error .icon {
+    -fx-stroke: #EC8A85;
+}
+
+.form-warning {
+    -fx-text-fill: -pf-warning;
+    -fx-font-size: 12.5px;
+    -fx-padding: 0 16 12 16;
+}
+
+/* ---------- Tabelas ---------- */
+
+.table-view {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+    -fx-table-cell-border-color: transparent;
+}
+
+.table-view:focused {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent -pf-line transparent;
+}
+
+.table-view .column-header,
+.table-view .filler,
+.table-view .column-header-background > .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-size: 38;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: -pf-text-3;
+    -fx-font-size: 12px;
+    -fx-alignment: center-left;
+    -fx-padding: 0 16;
+}
+
+.table-view .column-header.amount-column .label {
+    -fx-alignment: center-right;
+}
+
+.table-view .column-header .arrow {
+    -fx-background-color: -pf-text-3;
+}
+
+.table-view .show-hide-columns-button {
+    -fx-background-color: transparent;
+}
+
+.table-row-cell {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent -pf-line transparent;
+    -fx-cell-size: 44;
+}
+
+.table-row-cell:hover {
+    -fx-background-color: -pf-raised;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: -pf-accent-soft;
+}
+
+.table-row-cell:empty {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.table-cell {
+    -fx-text-fill: -pf-text;
+    -fx-padding: 0 16;
+    -fx-alignment: center-left;
+    -fx-border-color: transparent;
+}
+
+.table-row-cell:selected .table-cell {
+    -fx-text-fill: -pf-text;
+}
+
+.table-cell.muted-column,
+.table-row-cell:selected .table-cell.muted-column {
+    -fx-text-fill: -pf-text-2;
+}
+
+.table-cell.amount-column {
+    -fx-alignment: center-right;
+    -fx-font-family: "Segoe UI Semibold";
+}
+
+.table-cell.amount-column.text-income,
+.table-row-cell:selected .table-cell.amount-column.text-income {
+    -fx-text-fill: -pf-income;
+}
+
+.table-cell.amount-column.text-expense,
+.table-row-cell:selected .table-cell.amount-column.text-expense {
+    -fx-text-fill: -pf-expense;
+}
+
+.table-cell.amount-column.text-subtle {
+    -fx-text-fill: -pf-text-3;
+    -fx-font-family: "Segoe UI";
+}
+
+.table-cell.actions-column {
+    -fx-padding: 0 8;
+}
+
+.table-row-cell .icon-button {
+    -fx-opacity: 0.35;
+}
+
+.table-row-cell:hover .icon-button,
+.table-row-cell:selected .icon-button {
+    -fx-opacity: 1;
+}
+
+.table-view .placeholder {
+    -fx-background-color: transparent;
+}
+
+.type-label {
+    -fx-text-fill: -pf-text-2;
+    -fx-font-size: 12.5px;
+    -fx-graphic-text-gap: 8;
+}
+
+.table-footer {
+    -fx-padding: 12 16;
+    -fx-spacing: 22;
+    -fx-border-color: -pf-line transparent transparent transparent;
+}
+
+.footer-count {
+    -fx-text-fill: -pf-text-3;
+    -fx-font-size: 12.5px;
+}
+
+.footer-label {
+    -fx-text-fill: -pf-text-3;
+    -fx-font-size: 12.5px;
+}
+
+.footer-value {
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-text-fill: -pf-text;
+    -fx-font-size: 13px;
+}
+
+/* ---------- Barras de rolagem ---------- */
+
+.scroll-bar {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+}
+
+.scroll-bar:vertical {
+    -fx-pref-width: 10;
+    -fx-padding: 2;
+}
+
+.scroll-bar:horizontal {
+    -fx-pref-height: 10;
+    -fx-padding: 2;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #2C2E32;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: #3B3E43;
+}
+
+.scroll-bar .track,
+.scroll-bar .track-background {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.scroll-bar .increment-arrow,
+.scroll-bar .decrement-arrow {
+    -fx-shape: " ";
+    -fx-padding: 0;
+}
+
+.scroll-pane > .corner {
+    -fx-background-color: transparent;
+}
+
+/* ---------- Barra de progresso ---------- */
+
+.progress-bar > .track {
+    -fx-background-color: -pf-hover;
+    -fx-background-radius: 3;
+    -fx-background-insets: 0;
+}
+
+.progress-bar > .bar {
+    -fx-background-color: -pf-accent;
+    -fx-background-radius: 3;
+    -fx-background-insets: 0;
+    -fx-padding: 3;
+}
+
+.progress-bar.progress-warning > .bar {
+    -fx-background-color: -pf-warning;
+}
+
+.progress-bar.progress-danger > .bar {
+    -fx-background-color: -pf-expense;
+}
+
+/* ---------- Gráficos ---------- */
+
+.chart {
+    -fx-padding: 6 0 0 0;
+}
+
+.chart-plot-background {
+    -fx-background-color: transparent;
+}
+
+.chart-vertical-grid-lines {
+    -fx-stroke: transparent;
+}
+
+.chart-horizontal-grid-lines {
+    -fx-stroke: #222427;
+}
+
+.chart-alternative-row-fill,
+.chart-alternative-column-fill {
+    -fx-fill: transparent;
+    -fx-stroke: transparent;
+}
+
+.chart-vertical-zero-line,
+.chart-horizontal-zero-line {
+    -fx-stroke: #34373B;
+}
+
+.axis {
+    -fx-tick-label-fill: -pf-text-3;
+    -fx-tick-label-font-size: 11px;
+    -fx-border-color: transparent;
+}
+
+.axis-tick-mark,
+.axis-minor-tick-mark {
+    -fx-stroke: transparent;
+}
+
+.chart-legend {
+    -fx-background-color: transparent;
+    -fx-padding: 4 0 0 0;
+}
+
+.chart-legend-item {
+    -fx-text-fill: -pf-text-2;
+    -fx-font-size: 12px;
+}
+
+.default-color0.chart-bar {
+    -fx-bar-fill: -pf-income;
+    -fx-background-radius: 3 3 0 0;
+}
+
+.default-color1.chart-bar {
+    -fx-bar-fill: -pf-expense;
+    -fx-background-radius: 3 3 0 0;
+}
+
+.bar-legend-symbol.default-color0 {
+    -fx-background-color: -pf-income;
+    -fx-background-radius: 2;
+}
+
+.bar-legend-symbol.default-color1 {
+    -fx-background-color: -pf-expense;
+    -fx-background-radius: 2;
+}
+
+.default-color0.chart-series-area-line {
+    -fx-stroke: -pf-accent;
+    -fx-stroke-width: 2px;
+}
+
+.default-color0.chart-series-area-fill {
+    -fx-fill: rgba(212, 166, 74, 0.08);
+}
+
+.default-color0.chart-area-symbol {
+    -fx-background-color: -pf-accent, -pf-panel;
+    -fx-background-insets: 0, 2;
+    -fx-background-radius: 5, 3;
+    -fx-padding: 4;
+}
+
+.chart-pie {
+    -fx-background-color: -fx-pie-color;
+    -fx-border-color: -pf-panel;
+    -fx-border-width: 1.5;
+}
+
+.legend-row {
+    -fx-padding: 8 0;
+    -fx-spacing: 10;
+    -fx-border-color: transparent transparent -pf-line transparent;
+}
+
+.legend-dot {
+    -fx-min-width: 8;
+    -fx-min-height: 8;
+    -fx-max-width: 8;
+    -fx-max-height: 8;
+    -fx-background-radius: 2;
+}
+
+.legend-name {
+    -fx-text-fill: -pf-text;
+}
+
+.legend-value {
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-text-fill: -pf-text;
+}
+
+.legend-percent {
+    -fx-text-fill: -pf-text-3;
+    -fx-font-size: 12px;
+    -fx-min-width: 46;
+    -fx-alignment: center-right;
+}
+
+.tooltip {
+    -fx-background-color: #26282B;
+    -fx-background-radius: 5;
+    -fx-text-fill: -pf-text;
+    -fx-font-size: 12px;
+    -fx-padding: 6 9;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.3), 8, 0, 0, 2);
+}
+
+/* ---------- Modais e notificações ---------- */
+
+.modal-layer {
+    -fx-background-color: rgba(6, 6, 7, 0.66);
+}
+
+.modal-card {
+    -fx-background-color: -pf-panel;
+    -fx-background-radius: 10;
+    -fx-border-color: -pf-line-strong;
+    -fx-border-radius: 10;
+    -fx-padding: 22 24;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.45), 30, 0, 0, 10);
+}
+
+.modal-title {
+    -fx-font-family: "Segoe UI Semibold";
+    -fx-text-fill: -pf-text;
+    -fx-font-size: 16px;
+}
+
+.modal-message {
+    -fx-text-fill: -pf-text-2;
+    -fx-font-size: 13px;
+    -fx-line-spacing: 2;
+}
+
+.modal-details {
+    -fx-text-fill: -pf-text-3;
+    -fx-font-size: 11.5px;
+}
+
+.modal-footer {
+    -fx-padding: 6 0 0 0;
+}
+
+.toast {
+    -fx-background-color: #222427;
+    -fx-background-radius: 7;
+    -fx-border-color: -pf-line-strong;
+    -fx-border-radius: 7;
+    -fx-text-fill: -pf-text;
+    -fx-font-size: 13px;
+    -fx-padding: 10 14 10 12;
+    -fx-graphic-text-gap: 9;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.35), 16, 0, 0, 4);
+}
+
+.toast-success .icon {
+    -fx-stroke: -pf-income;
+    -fx-stroke-width: 2;
+}
+
+.toast-error .icon {
+    -fx-stroke: -pf-expense;
+}
+
+/* ---------- Diálogos nativos ---------- */
+
+.dialog-pane {
+    -fx-background-color: -pf-panel;
+}
+
+.dialog-pane > .header-panel {
+    -fx-background-color: -pf-raised;
+}
+
+.dialog-pane > .header-panel .label,
+.dialog-pane > .content.label {
+    -fx-text-fill: -pf-text;
+}
+
+/* ---------- Cores semânticas (no final para prevalecer sobre os estilos base) ---------- */
+
+.text-income {
+    -fx-text-fill: -pf-income;
+}
+
+.text-expense {
+    -fx-text-fill: -pf-expense;
+}
+
+.text-subtle {
+    -fx-text-fill: -pf-text-3;
+}

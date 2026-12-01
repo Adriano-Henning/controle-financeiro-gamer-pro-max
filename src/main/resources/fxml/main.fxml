@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.personalfinance.controller.MainController"
+           styleClass="app-root">
+
+    <BorderPane>
+        <left>
+            <VBox styleClass="sidebar" prefWidth="228" minWidth="228">
+                <HBox styleClass="brand" alignment="CENTER_LEFT" spacing="10">
+                    <StackPane fx:id="brandMark" styleClass="brand-mark"/>
+                    <Label text="Controle Financeiro Gamer Pro Max" styleClass="brand-title"
+                           wrapText="true" maxWidth="150"/>
+                </HBox>
+
+                <ToggleButton fx:id="dashboardButton" text="Dashboard" styleClass="nav-button" maxWidth="Infinity"/>
+                <ToggleButton fx:id="incomeButton" text="Receitas" styleClass="nav-button" maxWidth="Infinity"/>
+                <ToggleButton fx:id="expenseButton" text="Despesas" styleClass="nav-button" maxWidth="Infinity"/>
+                <ToggleButton fx:id="historyButton" text="Histórico" styleClass="nav-button" maxWidth="Infinity"/>
+                <ToggleButton fx:id="reportsButton" text="Relatórios" styleClass="nav-button" maxWidth="Infinity"/>
+
+                <Region VBox.vgrow="ALWAYS"/>
+
+                <VBox styleClass="sidebar-balance">
+                    <Label text="Saldo atual" styleClass="sidebar-balance-label"/>
+                    <Label fx:id="sidebarBalanceLabel" styleClass="sidebar-balance-value"/>
+                    <Label fx:id="sidebarMonthLabel" styleClass="sidebar-balance-hint"/>
+                </VBox>
+            </VBox>
+        </left>
+        <center>
+            <StackPane fx:id="contentArea" styleClass="content-area"/>
+        </center>
+    </BorderPane>
+
+    <StackPane fx:id="modalLayer" styleClass="modal-layer" visible="false"/>
+    <StackPane fx:id="toastLayer" mouseTransparent="true" pickOnBounds="false"/>
+</StackPane>

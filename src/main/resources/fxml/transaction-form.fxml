@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.personalfinance.controller.TransactionFormController"
+      styleClass="modal-card" spacing="18" prefWidth="440">
+
+    <HBox alignment="CENTER_LEFT">
+        <Label fx:id="titleLabel" styleClass="modal-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="closeButton" styleClass="icon-button" onAction="#handleCancel" focusTraversable="false"/>
+    </HBox>
+
+    <VBox spacing="14">
+        <VBox spacing="5">
+            <HBox>
+                <Label text="Descrição" styleClass="form-label"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="descriptionCounter" styleClass="form-hint"/>
+            </HBox>
+            <TextField fx:id="descriptionField" promptText="Ex.: salário de novembro, mercado, aluguel"/>
+        </VBox>
+
+        <HBox spacing="12">
+            <VBox spacing="5" HBox.hgrow="ALWAYS" prefWidth="200">
+                <Label text="Valor" styleClass="form-label"/>
+                <HBox styleClass="input-group" alignment="CENTER_LEFT">
+                    <Label text="R$" styleClass="input-prefix" minWidth="-Infinity"/>
+                    <TextField fx:id="amountField" promptText="0,00" HBox.hgrow="ALWAYS" styleClass="input-group-field"/>
+                </HBox>
+            </VBox>
+            <VBox spacing="5" HBox.hgrow="ALWAYS" prefWidth="200">
+                <Label text="Data" styleClass="form-label"/>
+                <DatePicker fx:id="datePicker" maxWidth="Infinity" editable="true"/>
+            </VBox>
+        </HBox>
+
+        <VBox spacing="5">
+            <Label text="Categoria" styleClass="form-label"/>
+            <ComboBox fx:id="categoryCombo" promptText="Selecione" maxWidth="Infinity" visibleRowCount="8"/>
+        </VBox>
+    </VBox>
+
+    <Label fx:id="errorLabel" styleClass="form-error" wrapText="true" maxWidth="Infinity"/>
+
+    <HBox spacing="8" alignment="CENTER_RIGHT" styleClass="modal-footer">
+        <Button text="Cancelar" styleClass="btn-secondary" cancelButton="true" onAction="#handleCancel"/>
+        <Button fx:id="saveButton" styleClass="btn-primary" defaultButton="true" onAction="#handleSave"/>
+    </HBox>
+</VBox>

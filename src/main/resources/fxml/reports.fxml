@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.AreaChart?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.personalfinance.controller.ReportsController"
+            fitToWidth="true" hbarPolicy="NEVER" styleClass="page-scroll">
+
+    <StackPane alignment="TOP_CENTER">
+        <VBox styleClass="page" maxWidth="1440">
+            <HBox styleClass="page-header" alignment="CENTER_LEFT">
+                <Label text="Relatórios" styleClass="page-title" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                <ComboBox fx:id="yearCombo" prefWidth="110"/>
+            </HBox>
+
+            <HBox styleClass="metric-strip">
+                <VBox styleClass="metric" HBox.hgrow="ALWAYS" prefWidth="0" maxWidth="Infinity">
+                    <Label text="Receitas no ano" styleClass="metric-label">
+                        <graphic>
+                            <Region styleClass="marker,marker-income"/>
+                        </graphic>
+                    </Label>
+                    <Label fx:id="yearIncomeLabel" styleClass="metric-value"/>
+                </VBox>
+                <VBox styleClass="metric" HBox.hgrow="ALWAYS" prefWidth="0" maxWidth="Infinity">
+                    <Label text="Despesas no ano" styleClass="metric-label">
+                        <graphic>
+                            <Region styleClass="marker,marker-expense"/>
+                        </graphic>
+                    </Label>
+                    <Label fx:id="yearExpenseLabel" styleClass="metric-value"/>
+                </VBox>
+                <VBox styleClass="metric" HBox.hgrow="ALWAYS" prefWidth="0" maxWidth="Infinity">
+                    <Label text="Resultado do ano" styleClass="metric-label"/>
+                    <Label fx:id="yearBalanceLabel" styleClass="metric-value"/>
+                </VBox>
+                <VBox styleClass="metric,metric-last" HBox.hgrow="ALWAYS" prefWidth="0" maxWidth="Infinity">
+                    <Label text="Média mensal de gastos" styleClass="metric-label"/>
+                    <Label fx:id="averageExpenseLabel" styleClass="metric-value"/>
+                    <Label fx:id="averageHintLabel" styleClass="metric-hint"/>
+                </VBox>
+            </HBox>
+
+            <VBox styleClass="panel" spacing="4">
+                <HBox alignment="BASELINE_LEFT">
+                    <Label text="Receitas e despesas por mês" styleClass="section-title"/>
+                </HBox>
+                <BarChart fx:id="monthlyChart" prefHeight="280" animated="false" barGap="2" categoryGap="20">
+                    <xAxis>
+                        <CategoryAxis side="BOTTOM" animated="false"/>
+                    </xAxis>
+                    <yAxis>
+                        <NumberAxis fx:id="monthlyChartYAxis" side="LEFT" animated="false"/>
+                    </yAxis>
+                </BarChart>
+            </VBox>
+
+            <HBox spacing="16">
+                <VBox styleClass="panel" spacing="8" HBox.hgrow="ALWAYS" prefWidth="300" maxWidth="Infinity">
+                    <Label text="Despesas por categoria" styleClass="section-title"/>
+                    <PieChart fx:id="categoryChart" prefHeight="210" minHeight="210" animated="false"
+                              legendVisible="false" labelsVisible="false" startAngle="90"/>
+                    <Label fx:id="categoryEmptyLabel" styleClass="empty-state" wrapText="true" maxWidth="Infinity"
+                           visible="false"/>
+                    <VBox fx:id="categoryLegend"/>
+                </VBox>
+                <VBox styleClass="panel" spacing="4" HBox.hgrow="ALWAYS" prefWidth="300" maxWidth="Infinity">
+                    <Label text="Evolução do saldo" styleClass="section-title"/>
+                    <Label fx:id="balanceSubtitleLabel" styleClass="section-hint" wrapText="true"/>
+                    <AreaChart fx:id="balanceChart" prefHeight="300" animated="false" legendVisible="false"
+                               VBox.vgrow="ALWAYS">
+                        <xAxis>
+                            <CategoryAxis side="BOTTOM" animated="false"/>
+                        </xAxis>
+                        <yAxis>
+                            <NumberAxis fx:id="balanceChartYAxis" side="LEFT" animated="false" forceZeroInRange="true"/>
+                        </yAxis>
+                    </AreaChart>
+                </VBox>
+            </HBox>
+
+            <VBox styleClass="panel,panel-flush">
+                <Label text="Resumo mensal" styleClass="section-title" style="-fx-padding: 16 20 10 20;"/>
+                <TableView fx:id="monthlyTable"/>
+            </VBox>
+        </VBox>
+    </StackPane>
+</ScrollPane>
