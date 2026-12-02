@@ -27,9 +27,18 @@ import java.math.RoundingMode;
 import java.time.YearMonth;
 import java.util.List;
 
+/**
+ * Tela inicial (dashboard.fxml): visão geral das finanças.
+ *
+ * <p>Organização da tela: faixa com quatro indicadores (saldo total, receitas, despesas e
+ * resultado do mês), gráfico dos últimos meses, painel "Este mês" com o comprometimento
+ * da renda e a maior categoria de gasto, e a lista das últimas movimentações.</p>
+ */
 public class DashboardController implements PageController {
 
+    /** Quantidade de movimentações na lista "Últimas movimentações". */
     private static final int RECENT_LIMIT = 6;
+    /** Quantidade de meses no gráfico de receitas e despesas (terminando no mês atual). */
     private static final int CHART_MONTHS = 6;
 
     @FXML
@@ -94,6 +103,7 @@ public class DashboardController implements PageController {
         refresh();
     }
 
+    /** Recarrega todos os blocos da tela. Chamado na abertura e depois de cada cadastro feito por aqui. */
     private void refresh() {
         try {
             YearMonth currentMonth = YearMonth.now();
@@ -111,6 +121,11 @@ public class DashboardController implements PageController {
         }
     }
 
+    /**
+     * Faixa de indicadores. Os três primeiros mostram o histórico completo, com o valor do mês
+     * como texto de apoio; o último mostra o resultado do mês. O saldo total só ganha cor
+     * quando fica negativo, como alerta.
+     */
     private void fillMetrics(FinancialSummary overall, FinancialSummary month) {
         balanceLabel.setText(CurrencyUtil.format(overall.balance()));
         balanceLabel.getStyleClass().remove("text-expense");
@@ -132,6 +147,10 @@ public class DashboardController implements PageController {
         monthBalanceHintLabel.setText(savingsText(month));
     }
 
+    /**
+     * Texto abaixo do resultado do mês: quanto da renda foi guardado (resultado ÷ receitas).
+     * Sem receitas no mês não há como calcular a porcentagem, então é exibido um aviso.
+     */
     private String savingsText(FinancialSummary month) {
         if (month.totalIncome().signum() == 0) {
             return month.totalExpense().signum() == 0 ? "Sem movimentações neste mês" : "Sem receitas neste mês";
@@ -150,6 +169,13 @@ public class DashboardController implements PageController {
         fillTopCategory(currentMonth);
     }
 
+    /**
+     * Barra de comprometimento da renda: despesas ÷ receitas do mês.
+     *
+     * <p>A barra é limitada a 100%, mas a porcentagem exibida pode passar disso. A cor muda
+     * para alerta a partir de 80% e para perigo a partir de 100% (gastou mais do que ganhou).
+     * Sem receitas, a barra fica cheia e vermelha se houver despesas, ou vazia se não houver nada.</p>
+     */
     private void fillSpendingProgress(FinancialSummary month) {
         spendingProgress.getStyleClass().removeAll("progress-warning", "progress-danger");
         boolean hasIncome = month.totalIncome().signum() > 0;
@@ -176,6 +202,7 @@ public class DashboardController implements PageController {
         }
     }
 
+    /** Categoria com mais gastos no mês; a lista já vem ordenada do maior para o menor total. */
     private void fillTopCategory(YearMonth currentMonth) {
         List<CategoryTotal> categories = context.reports().getExpensesByCategory(currentMonth);
         if (categories.isEmpty()) {
@@ -204,6 +231,10 @@ public class DashboardController implements PageController {
         }
     }
 
+    /**
+     * Linha da lista recente: data | descrição | categoria | valor. A descrição ocupa o espaço
+     * livre, e a categoria tem largura mínima para as colunas ficarem alinhadas entre as linhas.
+     */
     private HBox buildRecentRow(Transaction transaction) {
         Label date = new Label(DateUtil.format(transaction.getDate()));
         date.getStyleClass().add("recent-date");
@@ -226,6 +257,7 @@ public class DashboardController implements PageController {
         return row;
     }
 
+    /** Ícone "+" dos botões de cadastro, colorido pela classe CSS (verde para receita, vermelho para despesa). */
     private static StackPane plusIcon(String colorClass) {
         StackPane icon = Icons.create(Icons.PLUS, 14);
         icon.getStyleClass().add(colorClass);

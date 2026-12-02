@@ -10,6 +10,10 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
+<!--
+    Histórico: todas as movimentações com filtros combináveis. As opções dos filtros,
+    as colunas da tabela e os totais do rodapé são preenchidos pelo HistoryController.
+-->
 <VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.personalfinance.controller.HistoryController"
       styleClass="page" maxWidth="1440">
@@ -19,6 +23,7 @@
     </HBox>
 
     <VBox styleClass="panel,panel-flush" VBox.vgrow="ALWAYS">
+        <!-- Barra de filtros em duas linhas: busca por texto e, abaixo, período, tipo e categoria. -->
         <VBox styleClass="toolbar">
             <HBox styleClass="toolbar-row" alignment="CENTER_LEFT">
                 <TextField fx:id="searchField" promptText="Buscar por descrição ou categoria" HBox.hgrow="ALWAYS"/>
@@ -33,6 +38,7 @@
                 <ComboBox fx:id="categoryFilter" prefWidth="220" visibleRowCount="10"/>
             </HBox>
         </VBox>
+        <!-- Aviso de período inválido. Só ocupa espaço quando visível (managed ligado a visible no controller). -->
         <Label fx:id="filterWarningLabel" styleClass="form-warning" wrapText="true" maxWidth="Infinity"/>
         <TableView fx:id="table" VBox.vgrow="ALWAYS">
             <placeholder>
@@ -40,6 +46,7 @@
                        styleClass="empty-state" wrapText="true"/>
             </placeholder>
         </TableView>
+        <!-- Totais calculados sobre as linhas filtradas. -->
         <HBox styleClass="table-footer" alignment="CENTER_LEFT">
             <Label fx:id="countLabel" styleClass="footer-count"/>
             <Region HBox.hgrow="ALWAYS"/>

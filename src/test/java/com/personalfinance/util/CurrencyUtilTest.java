@@ -10,8 +10,10 @@ import java.math.BigDecimal;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+/** Testes de leitura e formatação de valores em reais. */
 class CurrencyUtilTest {
 
+    /** Cada linha: texto digitado | valor esperado. "1.234" sem vírgula é milhar, não decimal. */
     @ParameterizedTest
     @CsvSource(delimiter = '|', value = {
             "1234,56    | 1234.56",

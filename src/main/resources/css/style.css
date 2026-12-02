@@ -1,5 +1,21 @@
+/*
+ * Tema visual do aplicativo (tema escuro).
+ *
+ * Organização: primeiro os tokens de cor, depois os estilos por área da interface e, no fim,
+ * as cores semânticas de receita/despesa. O JavaFX usa o tema Modena como base, então várias
+ * regras abaixo existem para sobrescrever padrões dele (fundos claros, gradientes, bordas).
+ */
+
 /* ---------- Tokens ---------- */
 
+/*
+ * Variáveis de cor ("looked-up colors"). As variáveis -pf-* são do aplicativo e podem ser
+ * usadas em qualquer regra. As variáveis -fx-* reconfiguram o Modena, para que os
+ * componentes padrão (campos, popups, seleção) já nasçam no tema escuro.
+ *   -pf-text, -pf-text-2, -pf-text-3: texto principal, secundário e discreto
+ *   -pf-accent: dourado, usado só em destaque (item ativo, botão principal, foco)
+ *   -pf-income / -pf-expense: verde e vermelho, usados apenas quando o sinal do valor importa
+ */
 .root {
     -pf-bg: #111213;
     -pf-panel: #17181A;
@@ -27,6 +43,7 @@
     -fx-accent: #D4A64A;
     -fx-default-button: #D4A64A;
     -fx-focus-color: #D4A64A;
+    /* Remove o halo de foco difuso do Modena; fica apenas a borda de foco. */
     -fx-faint-focus-color: transparent;
     -fx-selection-bar: #3A3221;
     -fx-selection-bar-non-focused: #26282B;
@@ -42,6 +59,7 @@
     -fx-background-color: -pf-bg;
 }
 
+/* Ícones SVG (classe Icons): desenhados só com traço; a cor muda conforme o contexto. */
 .icon {
     -fx-fill: transparent;
     -fx-stroke: -pf-text-2;
@@ -77,6 +95,10 @@
     -fx-line-spacing: -1;
 }
 
+/*
+ * Itens do menu. A borda esquerda de 2px fica transparente e só ganha cor no item ativo.
+ * Os insets verticais encurtam essa borda, que aparece como um traço centralizado no item.
+ */
 .nav-button {
     -fx-background-color: transparent;
     -fx-background-radius: 6;
@@ -161,12 +183,14 @@
     -fx-font-size: 13px;
 }
 
+/* O ScrollPane e sua área visível têm fundo claro próprio no Modena; aqui ficam com o fundo da página. */
 .page-scroll,
 .page-scroll > .viewport {
     -fx-background-color: transparent;
     -fx-background: -pf-bg;
 }
 
+/* Cartão base de conteúdo. panel-flush remove o espaçamento interno para tabelas e listas encostarem nas bordas. */
 .panel {
     -fx-background-color: -pf-panel;
     -fx-background-radius: 8;
@@ -207,6 +231,10 @@
 
 /* ---------- Indicadores ---------- */
 
+/*
+ * Faixa de indicadores do dashboard e dos relatórios: um único cartão dividido em colunas
+ * por bordas à direita de cada .metric (a última coluna, .metric-last, não tem divisória).
+ */
 .metric-strip {
     -fx-background-color: -pf-panel;
     -fx-background-radius: 8;
@@ -245,6 +273,7 @@
     -fx-font-size: 12px;
 }
 
+/* Pequeno quadrado colorido que identifica receita ou despesa ao lado de um texto. */
 .marker {
     -fx-min-width: 7;
     -fx-min-height: 7;
@@ -261,6 +290,7 @@
     -fx-background-color: -pf-expense;
 }
 
+/* Totais compactos no cabeçalho das telas de Receitas e Despesas. */
 .inline-metric {
     -fx-spacing: 1;
 }
@@ -301,6 +331,10 @@
 
 /* ---------- Lista de movimentações recentes ---------- */
 
+/*
+ * Linhas montadas em código pelo DashboardController. A borda superior separa as linhas, e as
+ * larguras mínimas de data e valor mantêm as colunas alinhadas de uma linha para outra.
+ */
 .recent-row {
     -fx-padding: 11 20;
     -fx-spacing: 16;
@@ -334,6 +368,7 @@
     -fx-alignment: center-right;
 }
 
+/* Mensagem exibida quando uma lista, tabela ou gráfico não tem dados. */
 .empty-state {
     -fx-text-fill: -pf-text-3;
     -fx-font-size: 13px;
@@ -350,6 +385,14 @@
 
 /* ---------- Botões ---------- */
 
+/*
+ * Hierarquia de botões:
+ *   btn-primary: a ação principal da tela (dourado), no máximo um por contexto
+ *   btn-secondary: ações alternativas
+ *   btn-danger: confirmação de ações destrutivas (excluir)
+ *   btn-link: ações discretas, como "Limpar filtros" e "Ver histórico"
+ *   icon-button: botões só com ícone (fechar, editar, excluir)
+ */
 .button {
     -fx-background-radius: 6;
     -fx-background-insets: 0;
@@ -389,6 +432,7 @@
     -fx-background-color: -pf-hover;
 }
 
+/* Cor do ícone "+" dos botões "Nova receita" e "Nova despesa" do dashboard. */
 .icon-income .icon {
     -fx-stroke: -pf-income;
     -fx-stroke-width: 2;
@@ -444,6 +488,7 @@
     -fx-border-color: -pf-accent;
 }
 
+/* Botões discretos não mostram a borda de foco, que pesaria visualmente nas tabelas e cabeçalhos. */
 .icon-button:focused,
 .btn-link:focused {
     -fx-border-color: transparent;
@@ -472,6 +517,11 @@
     -fx-border-color: -pf-accent;
 }
 
+/*
+ * Campo com prefixo ("R$" + valor). A borda e o fundo ficam no contêiner, e o campo interno
+ * fica transparente, para que prefixo e texto pareçam um único campo. :focus-within acende
+ * a borda do contêiner quando o campo interno recebe o foco.
+ */
 .input-group {
     -fx-background-color: -pf-raised;
     -fx-background-radius: 6;
@@ -529,6 +579,10 @@
     -fx-background-color: -pf-text-3;
 }
 
+/*
+ * Lista aberta dos ComboBox. Sem padding na list-view: com ele, a altura calculada da lista
+ * ficava menor que o conteúdo e surgia uma barra de rolagem desnecessária.
+ */
 .combo-box-popup > .list-view {
     -fx-background-color: -pf-raised;
     -fx-background-radius: 6;
@@ -552,6 +606,7 @@
     -fx-text-fill: -pf-text;
 }
 
+/* O DatePicker herda o visual de .combo-box-base; o campo de texto interno fica transparente. */
 .date-picker > .text-field,
 .date-picker > .text-field:focused,
 .date-picker > .text-field:hover {
@@ -596,6 +651,10 @@
     -fx-font-family: "Segoe UI Semibold";
 }
 
+/*
+ * Calendário. O Modena pinta a grade e as células com tons derivados da cor base (cinza claro
+ * no tema escuro); estas regras, com seletor descendente, substituem esses fundos.
+ */
 .date-picker-popup .calendar-grid {
     -fx-background-color: -pf-raised;
     -fx-padding: 4 8 10 8;
@@ -655,6 +714,7 @@
     -fx-stroke: #EC8A85;
 }
 
+/* Aviso não bloqueante, como o de período inválido no Histórico. */
 .form-warning {
     -fx-text-fill: -pf-warning;
     -fx-font-size: 12.5px;
@@ -663,6 +723,10 @@
 
 /* ---------- Tabelas ---------- */
 
+/*
+ * Tabelas sem grade: só uma linha fina entre as linhas, sem bordas verticais nem fundo
+ * alternado (zebra) do Modena. A tabela fica transparente e herda o fundo do painel.
+ */
 .table-view {
     -fx-background-color: transparent;
     -fx-border-color: transparent;
@@ -695,6 +759,7 @@
     -fx-padding: 0 16;
 }
 
+/* Colunas de valor alinham à direita (cabeçalho e células), para as casas decimais ficarem alinhadas. */
 .table-view .column-header.amount-column .label {
     -fx-alignment: center-right;
 }
@@ -737,6 +802,10 @@
     -fx-text-fill: -pf-text;
 }
 
+/*
+ * Regras que repetem o seletor com ":selected" garantem que a cor da célula se mantenha
+ * na linha selecionada, onde o Modena trocaria a cor do texto.
+ */
 .table-cell.muted-column,
 .table-row-cell:selected .table-cell.muted-column {
     -fx-text-fill: -pf-text-2;
@@ -757,6 +826,7 @@
     -fx-text-fill: -pf-expense;
 }
 
+/* Valores zerados na tabela mensal dos relatórios: discretos, para destacar os meses com movimento. */
 .table-cell.amount-column.text-subtle {
     -fx-text-fill: -pf-text-3;
     -fx-font-family: "Segoe UI";
@@ -766,6 +836,7 @@
     -fx-padding: 0 8;
 }
 
+/* Editar e excluir ficam esmaecidos e só aparecem por completo na linha sob o mouse ou selecionada. */
 .table-row-cell .icon-button {
     -fx-opacity: 0.35;
 }
@@ -785,6 +856,7 @@
     -fx-graphic-text-gap: 8;
 }
 
+/* Rodapé das tabelas com a contagem e os totais do que está sendo exibido. */
 .table-footer {
     -fx-padding: 12 16;
     -fx-spacing: 22;
@@ -809,6 +881,7 @@
 
 /* ---------- Barras de rolagem ---------- */
 
+/* Barras finas, sem trilho visível e sem os botões de seta das pontas. */
 .scroll-bar {
     -fx-background-color: transparent;
     -fx-background-insets: 0;
@@ -845,6 +918,7 @@
     -fx-padding: 0;
 }
 
+/* Uma forma vazia faz as setas sumirem sem deixar espaço reservado. */
 .scroll-bar .increment-arrow,
 .scroll-bar .decrement-arrow {
     -fx-shape: " ";
@@ -870,6 +944,7 @@
     -fx-padding: 3;
 }
 
+/* Classes aplicadas pelo DashboardController conforme o comprometimento da renda (80% e 100%). */
 .progress-bar.progress-warning > .bar {
     -fx-background-color: -pf-warning;
 }
@@ -880,6 +955,7 @@
 
 /* ---------- Gráficos ---------- */
 
+/* Gráficos limpos: sem grade vertical, sem faixas alternadas e sem marcas nos eixos. */
 .chart {
     -fx-padding: 6 0 0 0;
 }
@@ -928,6 +1004,10 @@
     -fx-font-size: 12px;
 }
 
+/*
+ * O JavaFX numera as séries de um gráfico (default-color0, default-color1...). Nos gráficos
+ * de barras a série 0 é sempre Receitas e a 1 é Despesas (ordem definida no ChartUtil).
+ */
 .default-color0.chart-bar {
     -fx-bar-fill: -pf-income;
     -fx-background-radius: 3 3 0 0;
@@ -948,6 +1028,7 @@
     -fx-background-radius: 2;
 }
 
+/* Gráfico de área (evolução do saldo): linha dourada, preenchimento quase transparente e pontos vazados. */
 .default-color0.chart-series-area-line {
     -fx-stroke: -pf-accent;
     -fx-stroke-width: 2px;
@@ -964,12 +1045,17 @@
     -fx-padding: 4;
 }
 
+/*
+ * Fatias da pizza com cor sólida (o Modena aplica gradiente). -fx-pie-color recebe a cor
+ * de cada fatia por estilo inline no ReportsController. A borda da cor do painel separa as fatias.
+ */
 .chart-pie {
     -fx-background-color: -fx-pie-color;
     -fx-border-color: -pf-panel;
     -fx-border-width: 1.5;
 }
 
+/* Legenda própria do gráfico de pizza (montada no ReportsController). */
 .legend-row {
     -fx-padding: 8 0;
     -fx-spacing: 10;
@@ -1011,6 +1097,7 @@
 
 /* ---------- Modais e notificações ---------- */
 
+/* Fundo escurecido atrás dos modais. */
 .modal-layer {
     -fx-background-color: rgba(6, 6, 7, 0.66);
 }
@@ -1068,6 +1155,7 @@
 
 /* ---------- Diálogos nativos ---------- */
 
+/* Usado apenas no Alert de erro de inicialização, que abre antes da janela principal. */
 .dialog-pane {
     -fx-background-color: -pf-panel;
 }
@@ -1083,6 +1171,11 @@
 
 /* ---------- Cores semânticas (no final para prevalecer sobre os estilos base) ---------- */
 
+/*
+ * Aplicadas pelo código conforme o sinal do valor (UiUtil.colorBySign e afins). Têm a mesma
+ * especificidade de classes como .metric-value, e em empate vale a regra declarada por
+ * último no arquivo. Por isso precisam ficar no final, senão a cor seria sobrescrita.
+ */
 .text-income {
     -fx-text-fill: -pf-income;
 }

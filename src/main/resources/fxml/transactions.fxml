@@ -9,10 +9,16 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
+<!--
+    Tela de Receitas ou de Despesas (o mesmo arquivo serve às duas). Os títulos, textos e
+    colunas que dependem do tipo são definidos pelo TransactionsController.
+    Sem ScrollPane: a tabela cresce para ocupar a altura da janela e rola por conta própria.
+-->
 <VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.personalfinance.controller.TransactionsController"
       styleClass="page" maxWidth="1440">
 
+    <!-- Cabeçalho: título, totais do mês e geral, e o botão de cadastro alinhado à base. -->
     <HBox styleClass="page-header" alignment="BOTTOM_LEFT">
         <VBox spacing="12" HBox.hgrow="ALWAYS">
             <Label fx:id="titleLabel" styleClass="page-title"/>
@@ -30,12 +36,14 @@
         <Button fx:id="newButton" styleClass="btn-primary"/>
     </HBox>
 
+    <!-- Painel com barra de filtros, tabela e rodapé com os totais do que está sendo exibido. -->
     <VBox styleClass="panel,panel-flush" VBox.vgrow="ALWAYS">
         <HBox styleClass="toolbar" alignment="CENTER_LEFT">
             <TextField fx:id="searchField" HBox.hgrow="ALWAYS"/>
             <ComboBox fx:id="categoryFilter" prefWidth="210"/>
         </HBox>
         <TableView fx:id="table" VBox.vgrow="ALWAYS">
+            <!-- Mensagem exibida pela tabela quando não há linhas. -->
             <placeholder>
                 <Label fx:id="emptyLabel" styleClass="empty-state" wrapText="true"/>
             </placeholder>

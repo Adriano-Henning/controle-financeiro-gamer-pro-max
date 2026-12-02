@@ -7,6 +7,7 @@ import com.personalfinance.repository.CategoryRepository;
 import java.util.ArrayList;
 import java.util.List;
 
+/** Regras de consulta das categorias usadas nos formulários e filtros. */
 public class CategoryService {
 
     private final CategoryRepository categoryRepository;
@@ -19,6 +20,7 @@ public class CategoryService {
         return categoryRepository.findByType(type);
     }
 
+    /** Todas as categorias: primeiro as de receita, depois as de despesa, cada grupo na ordem de exibição. */
     public List<Category> findAll() {
         List<Category> categories = new ArrayList<>();
         for (TransactionType type : TransactionType.values()) {

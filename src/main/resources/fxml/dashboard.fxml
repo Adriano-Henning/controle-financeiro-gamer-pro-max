@@ -13,6 +13,11 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
+<!--
+    Dashboard. Os textos e valores dinâmicos são preenchidos pelo DashboardController.
+    Estrutura comum às páginas: ScrollPane que rola só na vertical, e um StackPane que
+    centraliza o conteúdo, limitado a 1440px de largura em telas grandes.
+-->
 <ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.personalfinance.controller.DashboardController"
             fitToWidth="true" hbarPolicy="NEVER" styleClass="page-scroll">
@@ -28,6 +33,11 @@
                 <Button fx:id="newExpenseButton" text="Nova despesa" styleClass="btn-secondary"/>
             </HBox>
 
+            <!--
+                Faixa de indicadores. prefWidth="0" com hgrow ALWAYS faz as quatro colunas
+                dividirem o espaço igualmente, independente do tamanho dos textos.
+                metric-last remove a divisória da última coluna.
+            -->
             <HBox styleClass="metric-strip">
                 <VBox styleClass="metric" HBox.hgrow="ALWAYS" prefWidth="0" maxWidth="Infinity">
                     <Label text="Saldo total" styleClass="metric-label"/>
@@ -59,6 +69,7 @@
                 </VBox>
             </HBox>
 
+            <!-- Gráfico (largura flexível) ao lado do painel do mês (largura limitada). -->
             <HBox spacing="16">
                 <VBox styleClass="panel" spacing="4" HBox.hgrow="ALWAYS" prefWidth="480" maxWidth="Infinity">
                     <HBox alignment="BASELINE_LEFT">
@@ -102,6 +113,10 @@
                 </VBox>
             </HBox>
 
+            <!--
+                Últimas movimentações. panel-flush tira o padding do painel para que as linhas
+                (montadas em código dentro de recentList) ocupem toda a largura.
+            -->
             <VBox styleClass="panel,panel-flush">
                 <HBox alignment="CENTER_LEFT" style="-fx-padding: 14 14 12 20;">
                     <Label text="Últimas movimentações" styleClass="section-title"/>

@@ -23,6 +23,13 @@ import java.util.Objects;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+/**
+ * Classe da aplicação JavaFX. Faz a montagem de todas as camadas (banco, repositórios e
+ * serviços), carrega a janela principal e entrega o controle ao {@link MainController}.
+ *
+ * <p>As dependências são criadas manualmente aqui, em um único lugar, em vez de usar um
+ * framework de injeção: o aplicativo é pequeno e assim o fluxo de inicialização fica explícito.</p>
+ */
 public class PersonalFinanceApp extends Application {
 
     public static final String APP_NAME = "Controle Financeiro Gamer Pro Max";
@@ -31,8 +38,10 @@ public class PersonalFinanceApp extends Application {
 
     @Override
     public void start(Stage stage) throws Exception {
+        // Garante textos de componentes padrão (ex.: DatePicker) em português, independente do sistema.
         Locale.setDefault(CurrencyUtil.BRAZIL);
 
+        // Sem banco não há o que mostrar: o erro é exibido e o aplicativo é encerrado.
         DatabaseManager databaseManager = new DatabaseManager(DatabaseManager.DEFAULT_DATABASE_PATH);
         try {
             databaseManager.initialize();
@@ -55,6 +64,7 @@ public class PersonalFinanceApp extends Application {
 
         stage.setTitle(APP_NAME);
         stage.getIcons().add(new Image(Objects.requireNonNull(getClass().getResourceAsStream("/images/icon.png"))));
+        // Tamanho mínimo em que todas as telas cabem sem cortar conteúdo.
         stage.setMinWidth(1120);
         stage.setMinHeight(720);
         stage.setScene(scene);
@@ -64,12 +74,18 @@ public class PersonalFinanceApp extends Application {
                 new CategoryService(categoryRepository),
                 new ReportService(transactionRepository)
         );
+        // Qualquer exceção não tratada na thread da interface vira um diálogo de erro,
+        // em vez de falhar em silêncio e deixar a tela em um estado inconsistente.
         Thread.currentThread().setUncaughtExceptionHandler(
                 (thread, error) -> mainController.showUnexpectedError(error));
 
         stage.show();
     }
 
+    /**
+     * Erro na inicialização. Usa o {@link Alert} nativo do JavaFX porque, nesse momento,
+     * a janela principal e o {@code ModalManager} ainda não existem.
+     */
     private void showStartupError(DatabaseException error) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setTitle(APP_NAME);

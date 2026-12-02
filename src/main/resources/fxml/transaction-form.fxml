@@ -9,6 +9,11 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
+<!--
+    Formulário de cadastro e edição de movimentação, exibido como modal pelo ModalManager.
+    O título, o texto do botão Salvar e as categorias dependem do tipo e do modo
+    (novo ou edição) e são definidos pelo TransactionFormController.
+-->
 <VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.personalfinance.controller.TransactionFormController"
       styleClass="modal-card" spacing="18" prefWidth="440">
@@ -32,6 +37,10 @@
         <HBox spacing="12">
             <VBox spacing="5" HBox.hgrow="ALWAYS" prefWidth="200">
                 <Label text="Valor" styleClass="form-label"/>
+                <!--
+                    Campo de valor com o prefixo "R$" fixo. minWidth="-Infinity" (USE_PREF_SIZE)
+                    impede o prefixo de encolher e virar "..." quando o espaço é pequeno.
+                -->
                 <HBox styleClass="input-group" alignment="CENTER_LEFT">
                     <Label text="R$" styleClass="input-prefix" minWidth="-Infinity"/>
                     <TextField fx:id="amountField" promptText="0,00" HBox.hgrow="ALWAYS" styleClass="input-group-field"/>
@@ -49,9 +58,11 @@
         </VBox>
     </VBox>
 
+    <!-- Mensagem de validação; escondida até ocorrer um erro ao salvar. -->
     <Label fx:id="errorLabel" styleClass="form-error" wrapText="true" maxWidth="Infinity"/>
 
     <HBox spacing="8" alignment="CENTER_RIGHT" styleClass="modal-footer">
+        <!-- cancelButton responde ao ESC e defaultButton ao Enter. -->
         <Button text="Cancelar" styleClass="btn-secondary" cancelButton="true" onAction="#handleCancel"/>
         <Button fx:id="saveButton" styleClass="btn-primary" defaultButton="true" onAction="#handleSave"/>
     </HBox>

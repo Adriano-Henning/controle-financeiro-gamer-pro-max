@@ -14,6 +14,10 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+/**
+ * Testes da criação do banco. Cada teste usa um arquivo SQLite novo em uma pasta temporária,
+ * apagada pelo JUnit ao final, e nunca toca no banco real do aplicativo.
+ */
 class DatabaseManagerTest {
 
     @TempDir
@@ -25,6 +29,7 @@ class DatabaseManagerTest {
         manager.initialize();
 
         assertTrue(Files.exists(manager.getDatabasePath()));
+        // 5 categorias de receita + 8 de despesa.
         assertEquals(13, countCategories(manager));
     }
 
@@ -37,6 +42,7 @@ class DatabaseManagerTest {
         assertEquals(13, countCategories(manager));
     }
 
+    /** Confirma que o PRAGMA foreign_keys está ativo: uma categoria inexistente deve ser recusada. */
     @Test
     void foreignKeysAreEnforced() {
         DatabaseManager manager = new DatabaseManager(tempDir.resolve("test.db"));

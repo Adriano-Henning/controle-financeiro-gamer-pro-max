@@ -16,12 +16,21 @@ import javafx.util.Duration;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+/**
+ * Exibe janelas modais (formulários, confirmações e erros) dentro da própria janela principal.
+ *
+ * <p>Em vez de abrir novas janelas do sistema, o conteúdo é colocado em uma camada que cobre
+ * toda a tela, com fundo escurecido. Isso mantém o tema escuro consistente e bloqueia cliques
+ * na tela de trás enquanto o modal está aberto. Só existe um modal por vez.</p>
+ */
 public class ModalManager {
 
     private static final Logger LOGGER = Logger.getLogger(ModalManager.class.getName());
 
+    /** Camada sobreposta (definida em main.fxml) que fica invisível quando não há modal. */
     private final StackPane layer;
 
+    /** Registra o atalho ESC para fechar o modal aberto. */
     public ModalManager(StackPane layer) {
         this.layer = layer;
         layer.setOnKeyPressed(event -> {
@@ -32,6 +41,11 @@ public class ModalManager {
         });
     }
 
+    /**
+     * Mostra o conteúdo centralizado, substituindo qualquer modal anterior.
+     * O tamanho máximo é travado no tamanho preferido para que o StackPane não estique
+     * o cartão até ocupar a tela inteira.
+     */
     public void show(Parent content) {
         if (content instanceof Region region) {
             region.setMaxSize(Region.USE_PREF_SIZE, Region.USE_PREF_SIZE);
@@ -52,6 +66,10 @@ public class ModalManager {
         layer.getChildren().clear();
     }
 
+    /**
+     * Diálogo de confirmação para ações destrutivas. O foco começa em "Cancelar", para que
+     * um Enter acidental não confirme a ação; {@code onConfirm} só roda após o clique no botão de confirmação.
+     */
     public void confirm(String title, String message, String confirmText, Runnable onConfirm) {
         Button cancelButton = new Button("Cancelar");
         cancelButton.getStyleClass().add("btn-secondary");
@@ -73,6 +91,11 @@ public class ModalManager {
         showError(title, message, null);
     }
 
+    /**
+     * Registra o erro no log (com a pilha completa) e mostra ao usuário a mensagem da exceção.
+     * Quando existe uma causa (ex.: a SQLException por trás de uma DatabaseException), a
+     * mensagem dela é mostrada como detalhe técnico, o que ajuda a diagnosticar o problema.
+     */
     public void showException(String title, Throwable error) {
         LOGGER.log(Level.SEVERE, title, error);
         String message = error.getMessage() == null ? "Ocorreu um erro inesperado." : error.getMessage();
@@ -91,6 +114,10 @@ public class ModalManager {
         okButton.requestFocus();
     }
 
+    /**
+     * Monta o cartão padrão dos diálogos: título, mensagem, detalhes opcionais e uma linha
+     * de botões alinhada à direita, na ordem em que os botões foram informados.
+     */
     private VBox buildDialog(String title, String message, String details, Button... buttons) {
         Label titleLabel = new Label(title);
         titleLabel.getStyleClass().add("modal-title");
