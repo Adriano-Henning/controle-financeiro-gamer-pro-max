@@ -32,20 +32,10 @@ import java.time.YearMonth;
 import java.util.List;
 import java.util.function.Function;
 
-/**
- * Tela de Relatórios (reports.fxml): análise de um ano escolhido.
- *
- * <p>Mostra indicadores do ano, gráfico de receitas e despesas por mês, despesas por categoria
- * (pizza com legenda própria), evolução do saldo acumulado e a tabela de resumo mensal.
- * Trocar o ano no seletor recarrega todos os blocos.</p>
- */
+/** Relatórios do ano selecionado: indicadores, gráficos e resumo mensal. */
 public class ReportsController implements PageController {
 
-    /**
-     * Alturas fixas da tabela mensal. Com elas a tabela é dimensionada para exibir exatamente
-     * as 12 linhas sem barra de rolagem interna (a página inteira já rola). O cabeçalho precisa
-     * ter pelo menos a altura real renderizada pelo CSS, ou surge uma barra de rolagem.
-     */
+    /** Alturas usadas para a tabela mensal exibir as 12 linhas sem rolagem. */
     private static final double TABLE_ROW_HEIGHT = 44;
     private static final double TABLE_HEADER_HEIGHT = 44;
 
@@ -88,7 +78,6 @@ public class ReportsController implements PageController {
 
         ChartUtil.useCompactCurrencyLabels(monthlyChartYAxis);
         ChartUtil.useCompactCurrencyLabels(balanceChartYAxis);
-        // O gráfico de pizza e a mensagem de "sem despesas" se alternam no mesmo espaço.
         categoryEmptyLabel.managedProperty().bind(categoryEmptyLabel.visibleProperty());
         categoryChart.managedProperty().bind(categoryChart.visibleProperty());
         configureMonthlyTable();
@@ -100,7 +89,6 @@ public class ReportsController implements PageController {
             context.modals().showException("Erro ao carregar os anos disponíveis", e);
             yearCombo.getItems().setAll(currentYear);
         }
-        // O valor inicial é definido antes de registrar o listener para não carregar os dados duas vezes.
         yearCombo.setValue(currentYear);
         yearCombo.valueProperty().addListener((obs, old, year) -> {
             if (year != null) {
@@ -111,7 +99,6 @@ public class ReportsController implements PageController {
         loadReports(currentYear);
     }
 
-    /** Carrega todos os blocos do ano. Os totais mensais são consultados uma vez e reaproveitados. */
     private void loadReports(int year) {
         try {
             List<MonthlyTotal> monthlyTotals = context.reports().getMonthlyTotals(year);
@@ -125,10 +112,6 @@ public class ReportsController implements PageController {
         }
     }
 
-    /**
-     * Indicadores do ano. A média mensal de gastos divide pelo número de meses já decorridos
-     * (no ano atual), e não sempre por 12, para não subestimar a média enquanto o ano não acaba.
-     */
     private void fillSummary(int year, List<MonthlyTotal> totals) {
         BigDecimal income = sum(totals, MonthlyTotal::income);
         BigDecimal expense = sum(totals, MonthlyTotal::expense);
@@ -145,13 +128,7 @@ public class ReportsController implements PageController {
         averageHintLabel.setText(months == 1 ? "Considerando 1 mês" : "Considerando " + months + " meses");
     }
 
-    /**
-     * Gráfico de pizza das despesas por categoria e sua legenda.
-     *
-     * <p>A legenda padrão do PieChart é substituída por uma própria, que mostra também valor e
-     * porcentagem. Para que fatia e legenda tenham a mesma cor, a cor de cada fatia é aplicada
-     * por estilo inline com a mesma paleta usada nos marcadores da legenda.</p>
-     */
+    /** Pizza com legenda própria (valor e percentual), usando as mesmas cores nas fatias. */
     private void fillCategoryChart(int year, List<CategoryTotal> totals) {
         categoryLegend.getChildren().clear();
         boolean empty = totals.isEmpty();
@@ -169,7 +146,6 @@ public class ReportsController implements PageController {
             categoryChart.getData().add(new PieChart.Data(total.categoryName(), total.total().doubleValue()));
         }
 
-        // Segunda passagem: os nós das fatias só existem depois que os dados entram no gráfico.
         for (int i = 0; i < totals.size(); i++) {
             CategoryTotal total = totals.get(i);
             String color = ChartUtil.categoryColor(i);
@@ -185,7 +161,6 @@ public class ReportsController implements PageController {
         }
     }
 
-    /** Linha da legenda: marcador de cor, nome, valor e porcentagem do total. */
     private HBox buildLegendRow(String color, CategoryTotal total, BigDecimal percent) {
         Region dot = new Region();
         dot.getStyleClass().add("legend-dot");
@@ -209,10 +184,7 @@ public class ReportsController implements PageController {
         return row;
     }
 
-    /**
-     * Gráfico de evolução do saldo. No ano atual, os meses futuros são omitidos: eles
-     * repetiriam o último saldo e dariam a falsa impressão de uma linha estável até dezembro.
-     */
+    /** No ano atual, omite os meses futuros. */
     private void fillBalanceChart(int year, List<BalancePoint> points) {
         YearMonth currentMonth = YearMonth.now();
         List<BalancePoint> visiblePoints = year == currentMonth.getYear()
@@ -237,7 +209,6 @@ public class ReportsController implements PageController {
         }
     }
 
-    /** Tabela de resumo mensal: colunas fixas, sem ordenação, e altura exata para as 12 linhas. */
     private void configureMonthlyTable() {
         TableColumn<MonthlyTotal, String> monthColumn = new TableColumn<>("Mês");
         monthColumn.setCellValueFactory(data -> new ReadOnlyObjectWrapper<>(
@@ -252,20 +223,13 @@ public class ReportsController implements PageController {
         ));
         monthlyTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_ALL_COLUMNS);
         monthlyTable.setFixedCellSize(TABLE_ROW_HEIGHT);
-        // Cabeçalho + 12 linhas + 2px das bordas.
         double height = TABLE_HEADER_HEIGHT + TABLE_ROW_HEIGHT * 12 + 2;
         monthlyTable.setMinHeight(height);
         monthlyTable.setPrefHeight(height);
         monthlyTable.setMaxHeight(height);
     }
 
-    /**
-     * Coluna de valor da tabela mensal. Meses zerados ficam em cor discreta, para destacar os
-     * meses com movimento.
-     *
-     * @param signed {@code true} para a coluna de resultado, que mostra sinal e cor; receitas e
-     *               despesas ficam neutras, já que o cabeçalho da coluna diz o que são
-     */
+    /** @param signed exibe sinal e cor (coluna de resultado); zero aparece discreto */
     private TableColumn<MonthlyTotal, BigDecimal> moneyColumn(String title, Function<MonthlyTotal, BigDecimal> getter,
                                                              boolean signed) {
         TableColumn<MonthlyTotal, BigDecimal> column = new TableColumn<>(title);
@@ -295,7 +259,7 @@ public class ReportsController implements PageController {
         return column;
     }
 
-    /** Meses considerados na média: os decorridos até agora no ano atual, ou 12 nos demais anos. */
+    /** Meses usados na média: os já decorridos no ano atual, ou 12. */
     private int monthsConsidered(int year) {
         YearMonth currentMonth = YearMonth.now();
         if (year == currentMonth.getYear()) {
@@ -308,7 +272,6 @@ public class ReportsController implements PageController {
         return totals.stream().map(getter).reduce(BigDecimal.ZERO, BigDecimal::add);
     }
 
-    /** Porcentagem no padrão brasileiro, ex.: "47,6%". */
     private static String formatPercent(BigDecimal percent) {
         return percent.toPlainString().replace('.', ',') + "%";
     }

@@ -21,10 +21,6 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/**
- * Testes das regras de cadastro, edição, exclusão, validação e busca de movimentações,
- * cada um sobre um banco temporário recém-criado.
- */
 class TransactionServiceTest {
 
     @TempDir
@@ -92,7 +88,6 @@ class TransactionServiceTest {
 
         transactionService.delete(saved);
 
-        // A lista fica vazia, e excluir de novo deve falhar, pois o registro não existe mais.
         assertTrue(transactionService.findByFilter(TransactionFilter.empty()).isEmpty());
         assertThrows(ValidationException.class, () -> transactionService.delete(saved));
     }
@@ -102,8 +97,6 @@ class TransactionServiceTest {
         Category food = expenseCategory("Alimentação");
         LocalDate today = LocalDate.now();
 
-        // Na ordem: descrição em branco, valor negativo, valor zero, fração de centavo,
-        // sem categoria, sem data e descrição acima do limite. Nada pode ter sido gravado.
         assertThrows(ValidationException.class,
                 () -> transactionService.save(new Transaction("  ", BigDecimal.TEN, food, today)));
         assertThrows(ValidationException.class,
@@ -138,15 +131,11 @@ class TransactionServiceTest {
         assertEquals(1, transactionService.findByFilter(
                 new TransactionFilter(null, null, null, null, "merc")).size());
 
-        // Sem filtro, a lista vem da data mais recente para a mais antiga.
         List<Transaction> all = transactionService.findByFilter(TransactionFilter.empty());
         assertEquals("Mercado", all.get(0).getDescription());
     }
 
-    /**
-     * "%" e "_" são curingas do LIKE. Sem o escape, "%" encontraria tudo e "_" encontraria
-     * qualquer texto com pelo menos um caractere. Aqui eles devem ser buscados literalmente.
-     */
+    /** "%" e "_" devem ser buscados como texto, não como curingas do LIKE. */
     @Test
     void searchTreatsWildcardCharactersAsPlainText() {
         transactionService.save(new Transaction("Desconto 10%", new BigDecimal("50"), incomeCategory("Vendas"),

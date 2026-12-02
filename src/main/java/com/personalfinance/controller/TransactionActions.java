@@ -6,19 +6,12 @@ import com.personalfinance.service.ValidationException;
 import com.personalfinance.util.CurrencyUtil;
 import com.personalfinance.util.DateUtil;
 
-/** Ações sobre movimentações compartilhadas por mais de uma tela. */
 final class TransactionActions {
 
     private TransactionActions() {
     }
 
-    /**
-     * Pede confirmação e, se o usuário aceitar, exclui a movimentação.
-     *
-     * <p>A mensagem repete descrição, valor e data para o usuário ter certeza de qual registro
-     * está apagando. Após excluir, mostra um toast, atualiza o saldo do menu lateral e chama
-     * {@code onDeleted} para a tela recarregar seus dados.</p>
-     */
+    /** Pede confirmação, exclui e chama {@code onDeleted} para a tela recarregar. */
     static void confirmDelete(AppContext context, Transaction transaction, Runnable onDeleted) {
         if (transaction == null) {
             return;

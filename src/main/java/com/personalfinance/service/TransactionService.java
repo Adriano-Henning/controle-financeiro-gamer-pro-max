@@ -11,18 +11,10 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Objects;
 
-/**
- * Regras de negócio das movimentações: validação, cadastro, edição, exclusão e consultas.
- *
- * <p>Toda gravação passa por aqui; a interface nunca chama o repositório diretamente.
- * Quando uma regra é violada, é lançada uma {@link ValidationException} com uma mensagem
- * pronta para ser exibida ao usuário.</p>
- */
+/** Regras de negócio das movimentações: validação, gravação e consultas. */
 public class TransactionService {
 
-    /** Tamanho máximo da descrição. Também usado pelo formulário para limitar a digitação. */
     public static final int DESCRIPTION_MAX_LENGTH = 80;
-    /** Maior valor aceito, para evitar números absurdos por erro de digitação. */
     public static final BigDecimal MAX_AMOUNT = new BigDecimal("999999999.99");
 
     private final TransactionRepository transactionRepository;
@@ -33,12 +25,7 @@ public class TransactionService {
         this.categoryRepository = categoryRepository;
     }
 
-    /**
-     * Valida e grava a movimentação: insere quando ainda não tem id e atualiza quando já tem.
-     * A descrição é salva sem espaços nas pontas.
-     *
-     * @throws ValidationException se algum campo for inválido ou se a movimentação editada não existir mais
-     */
+    /** Valida e insere (sem id) ou atualiza (com id) a movimentação. */
     public Transaction save(Transaction transaction) {
         validate(transaction);
         transaction.setDescription(transaction.getDescription().trim());
@@ -52,7 +39,6 @@ public class TransactionService {
         return transaction;
     }
 
-    /** @throws ValidationException se nada estiver selecionado ou se a movimentação já tiver sido excluída */
     public void delete(Transaction transaction) {
         if (transaction == null || transaction.getId() == null) {
             throw new ValidationException("Selecione uma movimentação para excluir.");
@@ -62,7 +48,6 @@ public class TransactionService {
         }
     }
 
-    /** Busca com filtro; um filtro {@code null} é tratado como "sem filtro". */
     public List<Transaction> findByFilter(TransactionFilter filter) {
         return transactionRepository.findByFilter(Objects.requireNonNullElse(filter, TransactionFilter.empty()));
     }
@@ -71,7 +56,6 @@ public class TransactionService {
         return transactionRepository.findRecent(limit);
     }
 
-    /** Valida os campos na mesma ordem em que aparecem no formulário; a primeira falha interrompe. */
     private void validate(Transaction transaction) {
         if (transaction == null) {
             throw new ValidationException("Movimentação inválida.");
@@ -98,7 +82,7 @@ public class TransactionService {
         if (amount.signum() <= 0) {
             throw new ValidationException("O valor deve ser maior que zero.");
         }
-        // stripTrailingZeros faz "10.500" contar como 1 casa decimal; só bloqueia frações de centavo reais.
+        // Bloqueia frações de centavo ("10.500" conta como uma casa decimal).
         if (amount.stripTrailingZeros().scale() > 2) {
             throw new ValidationException("Use no máximo duas casas decimais no valor.");
         }
@@ -111,16 +95,12 @@ public class TransactionService {
         if (category == null) {
             throw new ValidationException("Selecione uma categoria.");
         }
-        // Confere no banco, para não depender apenas do objeto vindo da interface.
         if (categoryRepository.findById(category.getId()).isEmpty()) {
             throw new ValidationException("A categoria selecionada não existe.");
         }
     }
 
-    /**
-     * Aceita datas futuras (para lançamentos programados), mas no máximo um ano à frente.
-     * Os limites pegam erros de digitação, como um ano com dígito a mais ou a menos.
-     */
+    /** Aceita datas futuras até um ano à frente, para evitar erros de digitação. */
     private void validateDate(LocalDate date) {
         if (date == null) {
             throw new ValidationException("Informe uma data válida (dd/mm/aaaa).");

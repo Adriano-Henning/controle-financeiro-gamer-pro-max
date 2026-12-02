@@ -2,12 +2,7 @@ package com.personalfinance.controller;
 
 import com.personalfinance.model.TransactionType;
 
-/**
- * Telas do aplicativo e o FXML de cada uma.
- *
- * <p>Receitas e Despesas reaproveitam o mesmo FXML e o mesmo controller; o
- * {@code transactionType} diz qual dos dois tipos a tela deve exibir. Nas demais telas ele é {@code null}.</p>
- */
+/** Telas do aplicativo. Receitas e Despesas compartilham o mesmo FXML. */
 public enum Page {
     DASHBOARD("/fxml/dashboard.fxml", null),
     INCOMES("/fxml/transactions.fxml", TransactionType.INCOME),

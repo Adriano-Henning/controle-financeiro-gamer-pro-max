@@ -15,22 +15,13 @@ import java.sql.Statement;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Ponto único de acesso ao arquivo SQLite.
- *
- * <p>Responsável por abrir conexões já configuradas e por preparar o banco na primeira
- * execução: cria a pasta, as tabelas (a partir de {@code /sql/schema.sql}) e as categorias
- * padrão. A inicialização é idempotente, então pode rodar a cada abertura do aplicativo
- * sem duplicar dados.</p>
- */
+/** Abre conexões com o SQLite e prepara o banco na inicialização. */
 public class DatabaseManager {
 
-    /** Caminho usado pelo aplicativo, relativo à pasta de onde ele é executado. */
     public static final Path DEFAULT_DATABASE_PATH = Path.of("database", "personal-finance.db");
 
     private static final String SCHEMA_RESOURCE = "/sql/schema.sql";
 
-    /** Categorias criadas automaticamente. "Outros" fica por último em cada tipo. */
     private static final Map<TransactionType, List<String>> DEFAULT_CATEGORIES = Map.of(
             TransactionType.INCOME, List.of("Salário", "Freelance", "Investimentos", "Vendas", "Outros"),
             TransactionType.EXPENSE, List.of("Alimentação", "Transporte", "Moradia", "Educação",
@@ -40,10 +31,6 @@ public class DatabaseManager {
     private final Path databasePath;
     private final String url;
 
-    /**
-     * @param databasePath arquivo do banco; é convertido para caminho absoluto para que as
-     *                     mensagens de erro mostrem exatamente onde o aplicativo procurou o arquivo
-     */
     public DatabaseManager(Path databasePath) {
         this.databasePath = databasePath.toAbsolutePath();
         this.url = "jdbc:sqlite:" + this.databasePath;
@@ -53,16 +40,10 @@ public class DatabaseManager {
         return databasePath;
     }
 
-    /**
-     * Abre uma nova conexão. Quem chama é responsável por fechá-la (try-with-resources).
-     *
-     * <p>No SQLite a verificação de chaves estrangeiras vem desligada e vale por conexão,
-     * por isso o {@code PRAGMA foreign_keys} é executado sempre que uma conexão é aberta.
-     * Sem ele, a regra {@code ON DELETE RESTRICT} das categorias seria ignorada.</p>
-     */
     public Connection getConnection() {
         try {
             Connection connection = DriverManager.getConnection(url);
+            // No SQLite as chaves estrangeiras vêm desligadas e valem por conexão.
             try (Statement statement = connection.createStatement()) {
                 statement.execute("PRAGMA foreign_keys = ON");
             }
@@ -72,14 +53,13 @@ public class DatabaseManager {
         }
     }
 
-    /** Prepara o banco para uso. Seguro para chamar em todas as inicializações. */
+    /** Cria pasta, tabelas e categorias padrão. Pode ser executado várias vezes. */
     public void initialize() {
         createDatabaseFolder();
         createTables();
         insertDefaultCategories();
     }
 
-    /** O driver do SQLite cria o arquivo, mas não a pasta; ela precisa existir antes. */
     private void createDatabaseFolder() {
         Path folder = databasePath.getParent();
         if (folder == null) {
@@ -92,14 +72,11 @@ public class DatabaseManager {
         }
     }
 
-    /**
-     * Executa o script de schema. O JDBC executa um comando por vez, então o arquivo é
-     * dividido pelos ";". O script usa {@code IF NOT EXISTS}, o que o torna repetível.
-     */
     private void createTables() {
         String schema = readSchema();
         try (Connection connection = getConnection();
              Statement statement = connection.createStatement()) {
+            // O JDBC executa um comando por vez.
             for (String sql : schema.split(";")) {
                 if (!sql.isBlank()) {
                     statement.execute(sql);
@@ -110,7 +87,6 @@ public class DatabaseManager {
         }
     }
 
-    /** Lê o schema empacotado junto com a aplicação (pasta resources). */
     private String readSchema() {
         try (InputStream input = DatabaseManager.class.getResourceAsStream(SCHEMA_RESOURCE)) {
             if (input == null) {
@@ -122,12 +98,8 @@ public class DatabaseManager {
         }
     }
 
-    /**
-     * Cadastra as categorias padrão em lote. O {@code INSERT OR IGNORE}, combinado com a
-     * restrição {@code UNIQUE(name, type)} da tabela, faz com que categorias já existentes
-     * sejam simplesmente ignoradas nas execuções seguintes.
-     */
     private void insertDefaultCategories() {
+        // OR IGNORE + UNIQUE(name, type) evita duplicar categorias já existentes.
         String sql = "INSERT OR IGNORE INTO categories (name, type) VALUES (?, ?)";
         try (Connection connection = getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {

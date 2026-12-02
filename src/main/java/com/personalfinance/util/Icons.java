@@ -4,12 +4,7 @@ import javafx.scene.Group;
 import javafx.scene.layout.StackPane;
 import javafx.scene.shape.SVGPath;
 
-/**
- * Ícones vetoriais da interface, desenhados como caminhos SVG em uma grade de 24x24.
- *
- * <p>Os ícones são traços (sem preenchimento); a cor e a espessura vêm do CSS pela classe
- * {@code .icon}, então eles acompanham o estado do elemento (hover, ativo, cor de receita/despesa).</p>
- */
+/** Ícones SVG em grade de 24px; cor e traço vêm da classe CSS {@code .icon}. */
 public final class Icons {
 
     public static final String DASHBOARD = "M4 4h6v7H4z M14 4h6v4h-6z M14 12h6v8h-6z M4 15h6v5H4z";
@@ -24,19 +19,14 @@ public final class Icons {
     public static final String CHECK = "M5 12.5l4.5 4.5L19 7.5";
     public static final String ALERT = "M12 8v5 M12 16.5h0.01 M12 3l9.5 17h-19z";
 
-    /** Tamanho da grade em que os caminhos acima foram desenhados. */
     private static final double BASE_SIZE = 24;
 
     private Icons() {
     }
 
     /**
-     * Cria um ícone com o tamanho desejado em pixels.
-     *
-     * <p>O SVG é escalado a partir da grade de 24px. A escala é aplicada em um Group interno e
-     * esse Group é envolvido em outro: o Group externo passa a ter os limites já escalados, o que
-     * faz o layout reservar o tamanho real do ícone. O StackPane com tamanho fixo centraliza o
-     * desenho e evita que ícones com traços diferentes desalinhem textos e botões.</p>
+     * Cria o ícone no tamanho pedido. O Group externo faz o layout considerar o tamanho
+     * já escalado, e o StackPane fixo mantém o alinhamento com textos e botões.
      */
     public static StackPane create(String path, double size) {
         SVGPath svg = new SVGPath();

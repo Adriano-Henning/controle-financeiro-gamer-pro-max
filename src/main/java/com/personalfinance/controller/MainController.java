@@ -28,13 +28,7 @@ import java.util.Objects;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/**
- * Controller da janela principal (main.fxml): menu lateral, área de conteúdo e as camadas
- * de modal e de notificações.
- *
- * <p>Funciona como o "roteador" do aplicativo: cada troca de tela carrega o FXML da página
- * de novo, o que garante que ela sempre abra com dados atualizados do banco.</p>
- */
+/** Janela principal: menu lateral, troca de telas e camadas de modal e notificações. */
 public class MainController implements Navigator {
 
     private static final Logger LOGGER = Logger.getLogger(MainController.class.getName());
@@ -62,13 +56,10 @@ public class MainController implements Navigator {
     @FXML
     private Label sidebarMonthLabel;
 
-    /** Garante que só um item do menu fique selecionado por vez. */
     private final ToggleGroup navigationGroup = new ToggleGroup();
-    /** Botão do menu de cada página, para marcar o item certo quando a navegação vem de outra tela. */
     private final Map<Page, ToggleButton> navigationButtons = new EnumMap<>(Page.class);
     private AppContext context;
 
-    /** Chamado pelo FXMLLoader: monta o logo e os itens do menu (ainda sem acesso aos serviços). */
     @FXML
     private void initialize() {
         ImageView logo = new ImageView(new Image(
@@ -85,10 +76,6 @@ public class MainController implements Navigator {
         configureNavigation(Page.REPORTS, reportsButton, Icons.REPORTS);
     }
 
-    /**
-     * Recebe os serviços criados pela aplicação, monta o {@link AppContext} compartilhado
-     * pelas telas e abre o dashboard.
-     */
     public void setup(TransactionService transactionService, CategoryService categoryService,
                       ReportService reportService) {
         context = new AppContext(
@@ -103,10 +90,7 @@ public class MainController implements Navigator {
         goTo(Page.DASHBOARD);
     }
 
-    /**
-     * Carrega a página e substitui o conteúdo atual. Para Receitas e Despesas, o tipo é
-     * informado ao controller antes do {@code init}, pois a carga dos dados depende dele.
-     */
+    /** Recarrega o FXML da página a cada navegação, para exibir dados atualizados. */
     @Override
     public void goTo(Page page) {
         navigationButtons.get(page).setSelected(true);
@@ -124,11 +108,7 @@ public class MainController implements Navigator {
         }
     }
 
-    /**
-     * Atualiza o bloco de saldo do menu lateral: saldo total (vermelho só se negativo) e
-     * resultado do mês atual. Em caso de erro no banco, mostra um aviso no próprio bloco
-     * em vez de abrir um diálogo, já que é uma informação secundária.
-     */
+    /** Atualiza o saldo total e o resultado do mês no menu lateral. */
     @Override
     public void notifyDataChanged() {
         try {
@@ -150,7 +130,6 @@ public class MainController implements Navigator {
         }
     }
 
-    /** Exibe exceções não tratadas. Antes do {@link #setup} ainda não há onde exibir, então só registra no log. */
     public void showUnexpectedError(Throwable error) {
         if (context == null) {
             LOGGER.log(Level.SEVERE, "Erro inesperado", error);
@@ -159,7 +138,6 @@ public class MainController implements Navigator {
         context.modals().showException("Erro inesperado", error);
     }
 
-    /** Liga um botão do menu à sua página e adiciona o ícone. */
     private void configureNavigation(Page page, ToggleButton button, String iconPath) {
         button.setToggleGroup(navigationGroup);
         button.setGraphic(Icons.create(iconPath, 19));

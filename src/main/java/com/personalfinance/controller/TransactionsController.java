@@ -21,13 +21,7 @@ import java.math.BigDecimal;
 import java.time.YearMonth;
 import java.util.List;
 
-/**
- * Tela de Receitas ou de Despesas (transactions.fxml). A mesma classe atende às duas;
- * o tipo é definido por {@link #setType} antes da inicialização.
- *
- * <p>Mostra os totais do mês e de todo o período no cabeçalho, uma busca com filtro de
- * categoria, a tabela e, no rodapé, a quantidade e a soma do que está sendo exibido.</p>
- */
+/** Tela de Receitas ou de Despesas, conforme o tipo definido em {@link #setType}. */
 public class TransactionsController implements PageController {
 
     @FXML
@@ -75,20 +69,17 @@ public class TransactionsController implements PageController {
                 ? "Buscar receitas por descrição ou categoria"
                 : "Buscar despesas por descrição ou categoria");
         UiUtil.useOptionalValue(categoryFilter, "Todas as categorias", Category::getName);
-        // O primeiro item (null) representa "sem filtro de categoria".
-        categoryFilter.getItems().add(null);
+        categoryFilter.getItems().add(null); // "Todas as categorias"
         categoryFilter.getItems().addAll(context.categories().findByType(type));
 
         configureTable(income);
 
-        // Filtragem instantânea: a lista é recarregada a cada letra digitada ou categoria escolhida.
         searchField.textProperty().addListener((obs, old, text) -> loadTransactions());
         categoryFilter.valueProperty().addListener((obs, old, category) -> loadTransactions());
 
         refresh();
     }
 
-    /** Colunas da tabela. Não há coluna de tipo nem sinal no valor, pois todos os itens são do mesmo tipo. */
     private void configureTable(boolean income) {
         table.getColumns().setAll(List.of(
                 TransactionColumns.date(),
@@ -103,7 +94,6 @@ public class TransactionsController implements PageController {
                 : "Nenhuma despesa encontrada.\nClique em \"Nova despesa\" para registrar a primeira.");
     }
 
-    /** Recarrega tudo: totais do cabeçalho e lista. Usado após cadastrar, editar ou excluir. */
     private void refresh() {
         try {
             FinancialSummary month = context.reports().getMonthSummary(YearMonth.now());
@@ -116,10 +106,6 @@ public class TransactionsController implements PageController {
         }
     }
 
-    /**
-     * Recarrega apenas a lista, aplicando busca e categoria. O rodapé soma somente os itens
-     * exibidos, então reflete o filtro atual (diferente dos totais fixos do cabeçalho).
-     */
     private void loadTransactions() {
         try {
             TransactionFilter filter = new TransactionFilter(null, null, type, categoryFilter.getValue(),
@@ -137,7 +123,6 @@ public class TransactionsController implements PageController {
         }
     }
 
-    /** Do resumo, pega apenas o total do tipo desta tela. */
     private BigDecimal totalFor(FinancialSummary summary) {
         return type == TransactionType.INCOME ? summary.totalIncome() : summary.totalExpense();
     }

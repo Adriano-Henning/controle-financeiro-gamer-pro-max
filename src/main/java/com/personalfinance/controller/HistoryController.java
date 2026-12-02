@@ -19,10 +19,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
-/**
- * Tela de Histórico (history.fxml): todas as movimentações, de ambos os tipos, com filtros
- * combináveis de texto, período, tipo e categoria. O rodapé totaliza o resultado filtrado.
- */
+/** Histórico completo com filtros de texto, período, tipo e categoria. */
 public class HistoryController implements PageController {
 
     @FXML
@@ -49,11 +46,7 @@ public class HistoryController implements PageController {
     private Label balanceTotalLabel;
 
     private AppContext context;
-    /**
-     * Ligado enquanto os filtros são alterados por código (ex.: "Limpar filtros"). Cada filtro
-     * tem um listener que recarrega a tabela; sem essa trava, limpar cinco filtros faria cinco
-     * consultas seguidas em vez de uma.
-     */
+    /** Evita recarregar a tabela a cada filtro alterado por código. */
     private boolean updatingFilters;
 
     @Override
@@ -87,7 +80,6 @@ public class HistoryController implements PageController {
         startDatePicker.valueProperty().addListener((obs, old, date) -> loadTransactions());
         endDatePicker.valueProperty().addListener((obs, old, date) -> loadTransactions());
         categoryFilter.valueProperty().addListener((obs, old, category) -> loadTransactions());
-        // Ao trocar o tipo, a lista de categorias passa a mostrar apenas as daquele tipo.
         typeFilter.valueProperty().addListener((obs, old, type) -> {
             reloadCategoryOptions();
             loadTransactions();
@@ -96,10 +88,6 @@ public class HistoryController implements PageController {
         loadTransactions();
     }
 
-    /**
-     * Botão "Limpar filtros". O texto do editor dos DatePicker também é limpo, pois o usuário
-     * pode ter digitado uma data inválida, que não chega a virar valor do componente.
-     */
     @FXML
     private void handleClearFilters() {
         updatingFilters = true;
@@ -114,17 +102,13 @@ public class HistoryController implements PageController {
         loadTransactions();
     }
 
-    /**
-     * Consulta o banco com os filtros atuais. Se o período estiver invertido (início depois
-     * do fim), não consulta: mostra um aviso e esvazia a tabela, deixando claro o motivo
-     * de não haver resultados.
-     */
     private void loadTransactions() {
         if (updatingFilters) {
             return;
         }
         LocalDate start = startDatePicker.getValue();
         LocalDate end = endDatePicker.getValue();
+        // Período invertido: avisa e não consulta.
         if (start != null && end != null && start.isAfter(end)) {
             filterWarningLabel.setText("A data inicial (" + DateUtil.format(start)
                     + ") é posterior à data final (" + DateUtil.format(end) + "). Ajuste o período.");
@@ -146,7 +130,6 @@ public class HistoryController implements PageController {
         }
     }
 
-    /** Rodapé com quantidade, total de receitas, total de despesas e saldo do que está na tabela. */
     private void updateFooter(List<Transaction> transactions) {
         BigDecimal income = BigDecimal.ZERO;
         BigDecimal expense = BigDecimal.ZERO;
@@ -166,12 +149,7 @@ public class HistoryController implements PageController {
         UiUtil.colorBySign(balanceTotalLabel, balance);
     }
 
-    /**
-     * Refaz as opções de categoria conforme o tipo escolhido, mantendo a categoria selecionada
-     * se ela continuar válida. A trava evita recarregar a tabela no meio da troca das opções;
-     * o estado anterior é restaurado no {@code finally} porque este método também é chamado
-     * de dentro de {@link #handleClearFilters()}, que já está com a trava ligada.
-     */
+    /** Lista só as categorias do tipo escolhido, mantendo a seleção se ainda for válida. */
     private void reloadCategoryOptions() {
         boolean previousState = updatingFilters;
         updatingFilters = true;
@@ -193,10 +171,7 @@ public class HistoryController implements PageController {
         }
     }
 
-    /**
-     * Com "Todos os tipos", o nome da categoria vem acompanhado do tipo, pois existe
-     * "Outros" tanto em receitas quanto em despesas.
-     */
+    /** Sem tipo filtrado, mostra o tipo junto ao nome ("Outros" existe nos dois). */
     private String categoryText(Category category) {
         if (typeFilter.getValue() != null) {
             return category.getName();
@@ -209,7 +184,6 @@ public class HistoryController implements PageController {
         picker.setPromptText("dd/mm/aaaa");
     }
 
-    /** No histórico os tipos se misturam, então o formulário abre com o tipo da própria movimentação. */
     private void edit(Transaction transaction) {
         TransactionFormController.open(context, transaction.getType(), transaction, this::loadTransactions);
     }

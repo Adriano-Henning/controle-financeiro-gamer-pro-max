@@ -14,10 +14,6 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<!--
-    Relatórios de um ano, escolhido no seletor do cabeçalho. Todos os dados, tooltips e
-    cores dos gráficos são aplicados pelo ReportsController. A página rola na vertical.
--->
 <ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.personalfinance.controller.ReportsController"
             fitToWidth="true" hbarPolicy="NEVER" styleClass="page-scroll">
@@ -29,7 +25,6 @@
                 <ComboBox fx:id="yearCombo" prefWidth="110"/>
             </HBox>
 
-            <!-- Indicadores do ano, no mesmo formato da faixa do dashboard. -->
             <HBox styleClass="metric-strip">
                 <VBox styleClass="metric" HBox.hgrow="ALWAYS" prefWidth="0" maxWidth="Infinity">
                     <Label text="Receitas no ano" styleClass="metric-label">
@@ -75,10 +70,7 @@
             <HBox spacing="16">
                 <VBox styleClass="panel" spacing="8" HBox.hgrow="ALWAYS" prefWidth="300" maxWidth="Infinity">
                     <Label text="Despesas por categoria" styleClass="section-title"/>
-                    <!--
-                        Legenda e rótulos nativos desligados: a legenda é montada em código em
-                        categoryLegend, com valor e porcentagem de cada categoria.
-                    -->
+                    <!-- Legenda nativa desligada; a legenda própria fica em categoryLegend. -->
                     <PieChart fx:id="categoryChart" prefHeight="210" minHeight="210" animated="false"
                               legendVisible="false" labelsVisible="false" startAngle="90"/>
                     <Label fx:id="categoryEmptyLabel" styleClass="empty-state" wrapText="true" maxWidth="Infinity"
@@ -94,7 +86,6 @@
                             <CategoryAxis side="BOTTOM" animated="false"/>
                         </xAxis>
                         <yAxis>
-                            <!-- forceZeroInRange mantém o zero visível, deixando claro quando o saldo fica negativo. -->
                             <NumberAxis fx:id="balanceChartYAxis" side="LEFT" animated="false" forceZeroInRange="true"/>
                         </yAxis>
                     </AreaChart>
@@ -103,7 +94,6 @@
 
             <VBox styleClass="panel,panel-flush">
                 <Label text="Resumo mensal" styleClass="section-title" style="-fx-padding: 16 20 10 20;"/>
-                <!-- Colunas e altura fixa (12 linhas, sem rolagem interna) definidas no controller. -->
                 <TableView fx:id="monthlyTable"/>
             </VBox>
         </VBox>

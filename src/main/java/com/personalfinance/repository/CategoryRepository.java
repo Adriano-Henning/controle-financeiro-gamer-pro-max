@@ -13,13 +13,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Acesso de leitura à tabela {@code categories}. As categorias são criadas pelo
- * {@link DatabaseManager}, então este repositório não tem operações de escrita.
- */
+/** Consultas à tabela de categorias. */
 public class CategoryRepository {
 
-    /** Ordena por nome, mas sempre deixa "Outros" no fim da lista, por ser a opção genérica. */
+    /** Ordem alfabética, com "Outros" sempre por último. */
     private static final String ORDER_BY = " ORDER BY CASE WHEN name = 'Outros' THEN 1 ELSE 0 END, name";
 
     private final DatabaseManager databaseManager;
@@ -28,7 +25,6 @@ public class CategoryRepository {
         this.databaseManager = databaseManager;
     }
 
-    /** Lista as categorias de um tipo, já na ordem de exibição. */
     public List<Category> findByType(TransactionType type) {
         String sql = "SELECT id, name, type FROM categories WHERE type = ?" + ORDER_BY;
         try (Connection connection = databaseManager.getConnection();
@@ -59,7 +55,6 @@ public class CategoryRepository {
         }
     }
 
-    /** Converte a linha atual do ResultSet em uma {@link Category}. */
     private Category mapRow(ResultSet resultSet) throws SQLException {
         return new Category(
                 resultSet.getInt("id"),

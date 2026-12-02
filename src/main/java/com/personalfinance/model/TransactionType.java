@@ -1,9 +1,6 @@
 package com.personalfinance.model;
 
-/**
- * Tipo de movimentação. O nome da constante ({@code INCOME}/{@code EXPENSE}) é o valor
- * gravado na coluna {@code categories.type} do banco; os rótulos são os textos exibidos na interface.
- */
+/** Tipo de movimentação. O nome da constante é o valor gravado no banco. */
 public enum TransactionType {
     INCOME("Receita", "Receitas"),
     EXPENSE("Despesa", "Despesas");
@@ -16,12 +13,10 @@ public enum TransactionType {
         this.pluralLabel = pluralLabel;
     }
 
-    /** Rótulo no singular, ex.: "Receita". */
     public String getLabel() {
         return label;
     }
 
-    /** Rótulo no plural, usado em títulos de tela, ex.: "Receitas". */
     public String getPluralLabel() {
         return pluralLabel;
     }

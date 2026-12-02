@@ -2,13 +2,7 @@ package com.personalfinance.model;
 
 import java.util.Objects;
 
-/**
- * Categoria de uma movimentação (ex.: "Salário", "Moradia").
- *
- * <p>Cada categoria pertence a um único {@link TransactionType}; é ela que define se uma
- * movimentação é receita ou despesa. As categorias são cadastradas pelo banco na
- * inicialização e não são editadas pelo usuário, por isso a classe é imutável.</p>
- */
+/** Categoria de movimentação; define se ela é receita ou despesa. */
 public class Category {
 
     private final int id;
@@ -33,10 +27,7 @@ public class Category {
         return type;
     }
 
-    /**
-     * Duas categorias são iguais quando têm o mesmo id. Isso permite que instâncias diferentes,
-     * carregadas em consultas distintas, sejam reconhecidas como a mesma opção nos ComboBox.
-     */
+    /** Igualdade por id, para reconhecer a mesma categoria vinda de consultas diferentes. */
     @Override
     public boolean equals(Object other) {
         if (this == other) {
@@ -53,7 +44,6 @@ public class Category {
         return Objects.hash(id);
     }
 
-    /** Usado pelos componentes JavaFX para exibir a categoria em listas e ComboBox. */
     @Override
     public String toString() {
         return name;

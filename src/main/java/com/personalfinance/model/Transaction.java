@@ -3,16 +3,10 @@ package com.personalfinance.model;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
-/**
- * Movimentação financeira (receita ou despesa).
- *
- * <p>O valor ({@code amount}) é sempre positivo; o tipo da movimentação não é guardado
- * aqui, e sim derivado da categoria. Assim não existe risco de uma "receita" ficar
- * associada a uma categoria de despesa.</p>
- */
+/** Movimentação financeira. O valor é sempre positivo; o tipo vem da categoria. */
 public class Transaction {
 
-    /** Identificador no banco. Fica {@code null} enquanto a movimentação ainda não foi salva. */
+    /** {@code null} enquanto a movimentação não foi salva. */
     private Integer id;
     private String description;
     private BigDecimal amount;
@@ -27,7 +21,6 @@ public class Transaction {
         this.date = date;
     }
 
-    /** Cria uma movimentação nova, ainda sem id (será gerado pelo banco ao inserir). */
     public Transaction(String description, BigDecimal amount, Category category, LocalDate date) {
         this(null, description, amount, category, date);
     }
@@ -72,7 +65,6 @@ public class Transaction {
         this.date = date;
     }
 
-    /** Tipo da movimentação, definido pela categoria; {@code null} se ainda não houver categoria. */
     public TransactionType getType() {
         return category == null ? null : category.getType();
     }
@@ -81,10 +73,7 @@ public class Transaction {
         return getType() == TransactionType.INCOME;
     }
 
-    /**
-     * Valor com sinal: positivo para receitas e negativo para despesas.
-     * Útil para somar movimentações de tipos diferentes e exibir "+"/"-" na interface.
-     */
+    /** Valor positivo para receitas e negativo para despesas. */
     public BigDecimal getSignedAmount() {
         return isIncome() ? amount : amount.negate();
     }

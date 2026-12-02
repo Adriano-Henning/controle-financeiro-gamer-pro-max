@@ -22,16 +22,6 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-/**
- * Testes dos cálculos de relatório sobre um conjunto fixo de lançamentos de teste,
- * gravados em um banco temporário:
- * <ul>
- *     <li>dezembro/2025: +1000,00 e -400,00 (saldo que entra em 2026: 600,00)</li>
- *     <li>janeiro/2026: +3000,00, -500,50 e -1200,00</li>
- *     <li>fevereiro/2026: nenhuma movimentação</li>
- *     <li>março/2026: +800,00 e -250,25</li>
- * </ul>
- */
 class ReportServiceTest {
 
     @TempDir
@@ -82,7 +72,6 @@ class ReportServiceTest {
         List<MonthlyTotal> totals = reportService.getMonthlyTotals(2026);
 
         assertEquals(12, totals.size());
-        // Fevereiro (índice 1) não tem lançamentos, mas precisa aparecer zerado.
         assertEquals(0, BigDecimal.ZERO.compareTo(totals.get(1).income()));
         assertEquals(new BigDecimal("800.00"), totals.get(2).income());
         assertEquals(new BigDecimal("250.25"), totals.get(2).expense());
@@ -101,7 +90,7 @@ class ReportServiceTest {
     void balanceEvolutionStartsFromPreviousYearBalance() {
         List<BalancePoint> evolution = reportService.getBalanceEvolution(2026);
 
-        // Janeiro: 600,00 vindos de 2025 + 3000,00 - 1700,50. Os meses sem movimento repetem o saldo.
+        // Janeiro: 600,00 de 2025 + 3000,00 - 1700,50.
         assertEquals(new BigDecimal("1899.50"), evolution.get(0).balance());
         assertEquals(new BigDecimal("1899.50"), evolution.get(1).balance());
         assertEquals(new BigDecimal("2449.25"), evolution.get(2).balance());
@@ -113,7 +102,6 @@ class ReportServiceTest {
         assertEquals(List.of(2027, 2026, 2025), reportService.getAvailableYears(2027));
     }
 
-    /** Cadastra um lançamento de teste, usando o nome da categoria também como descrição. */
     private void add(TransactionType type, String categoryName, String amount, LocalDate date) {
         Category category = categoryService.findByType(type).stream()
                 .filter(c -> c.getName().equals(categoryName))

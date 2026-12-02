@@ -1,12 +1,8 @@
 package com.personalfinance.controller;
 
-/** Contrato dos controllers das telas carregadas no conteúdo principal. */
+/** Controller de uma tela do conteúdo principal. */
 public interface PageController {
 
-    /**
-     * Chamado logo depois que o FXML é carregado, antes de a tela aparecer. É aqui que a
-     * página recebe os serviços e faz a primeira carga de dados (o {@code initialize()} do
-     * FXML roda antes e ainda não tem acesso ao contexto).
-     */
+    /** Recebe o contexto e carrega os dados; chamado logo após o FXML ser carregado. */
     void init(AppContext context);
 }
